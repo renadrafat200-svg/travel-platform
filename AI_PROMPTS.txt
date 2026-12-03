@@ -418,3 +418,30 @@ missing "payment failed" notification and a lint warning (PRs #39,
 #40), and finished the README and this log (PR #50). I reviewed and
 merged each PR, then merged develop into main with Nadeen's approval.
 ================================================
+
+================================================
+MILESTONE 2 (Next.js frontend)
+================================================
+Date: 2026-12-03
+Student: Renad Raafat (Team leader)
+Tool: Claude
+Related Requirement: Milestone 2 base (setup, API helper, auth, layout,
+UI kit), home, terms, privacy, favourites (bonus)
+
+Prompt:
+Split Milestone 2 between all seven of us without missing anything. /
+Finish my part as team leader.
+
+How the output was used:
+Claude wrote the work split (one section per member, shared pieces with
+ready-by dates and a requirement checklist) and built my base on
+feature/FE-base: the Next.js + TypeScript + Tailwind project on port
+3001 with the /api rewrite, apiServer/apiClient with one refresh on 401,
+the middleware and /api/auth/renew step for expired sessions, role
+layouts, useUser(), header/footer/phone menu, the UI kit, the home page
+(ISR), terms, privacy, 404/403/error pages, a minimal login and
+change-password for testing (Judy extends them), and /account/favourites
+with FavouriteButton. It was tested in a browser against the local
+backend (login, wrong password, session renew, role pages, save/unsave,
+remove, phone menu, logout). I reviewed the PR before merging.
+================================================
