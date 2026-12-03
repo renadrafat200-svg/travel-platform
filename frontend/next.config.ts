@@ -1,8 +1,11 @@
+import path from 'path';
 import type { NextConfig } from 'next';
 
 const BACKEND_URL = (process.env.BACKEND_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
+  // This folder is the app root (a stray package-lock.json one level up must not confuse Next.js)
+  outputFileTracingRoot: path.join(__dirname),
   /**
    * The browser calls /api/... on this site and Next.js forwards it to the NestJS backend.
    * Same site = the backend's httpOnly login cookies are sent with every call, no CORS setup.

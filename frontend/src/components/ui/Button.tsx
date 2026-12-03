@@ -37,7 +37,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function Button({ variant, size, loading, disabled, className, children, type = 'button', ...rest }: ButtonProps) {
   return (
-    <button type={type} disabled={disabled || loading} className={buttonClasses(variant, size, className)} {...rest}>
+    <button type={type} suppressHydrationWarning disabled={disabled || loading} className={buttonClasses(variant, size, className)} {...rest}>
       {loading && <Spinner size="sm" />}
       {children}
     </button>

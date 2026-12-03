@@ -1,4 +1,6 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+// suppressHydrationWarning on form controls: password managers / form-filler extensions add
+// attributes such as fdprocessedid before React loads, which is not a bug in our code.
 import { cn } from '@/lib/cn';
 
 const control =
@@ -43,13 +45,13 @@ export function Field({
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(
   function Input({ className, invalid, ...rest }, ref) {
-    return <input ref={ref} aria-invalid={invalid || undefined} className={cn(control, className)} {...rest} />;
+    return <input ref={ref} suppressHydrationWarning aria-invalid={invalid || undefined} className={cn(control, className)} {...rest} />;
   },
 );
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean }>(
   function Textarea({ className, invalid, rows = 4, ...rest }, ref) {
-    return <textarea ref={ref} rows={rows} aria-invalid={invalid || undefined} className={cn(control, className)} {...rest} />;
+    return <textarea ref={ref} suppressHydrationWarning rows={rows} aria-invalid={invalid || undefined} className={cn(control, className)} {...rest} />;
   },
 );
 
@@ -63,7 +65,7 @@ export const Select = forwardRef<
   SelectHTMLAttributes<HTMLSelectElement> & { options: Option[]; placeholder?: string; invalid?: boolean }
 >(function Select({ options, placeholder, className, invalid, ...rest }, ref) {
   return (
-    <select ref={ref} aria-invalid={invalid || undefined} className={cn(control, 'pr-8', className)} {...rest}>
+    <select ref={ref} suppressHydrationWarning aria-invalid={invalid || undefined} className={cn(control, 'pr-8', className)} {...rest}>
       {placeholder !== undefined && <option value="">{placeholder}</option>}
       {options.map((o) => (
         <option key={o.value} value={o.value}>
@@ -77,7 +79,7 @@ export const Select = forwardRef<
 export function Checkbox({ label, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: ReactNode }) {
   return (
     <label className="flex items-start gap-2 text-sm text-slate-700">
-      <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-600" {...rest} />
+      <input type="checkbox" suppressHydrationWarning className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-600" {...rest} />
       <span>{label}</span>
     </label>
   );
