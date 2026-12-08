@@ -531,3 +531,26 @@ trip with an infant, validation, totals with extra bags, payment
 confirmation, seat choice, 100% refund tier, moderator view, a user
 blocked from the airline page, phone width) before opening the PR.
 ================================================
+================================================
+Date: 2026-12-09
+Student: Omar Ahmed Abdelkareem (Member 5)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: hotel reviews (HTL-23, HTL-24,
+bonus HTL-26 replies) and the travel blog (BLG-01..10, bonus BLG-13)
+
+Prompt:
+I am Omar (Member 5). Tell me what to do and build my part of the
+Milestone 2 frontend.
+
+How the output was used:
+Claude built my pages on top of the shared base: <ReviewForm> and
+<HotelReviews> (now used on Obay's reservation and hotel pages instead of
+his placeholders), /hotels/[id]/reviews, /account/reviews, /hotel/reviews
+(moderator replies), /blog with search and tag filter, /blog/[id] (ISR,
+with likes, comments, report and favourite buttons), /blog/tags/[tag],
+/authors/[id] (ISR), /account/posts and the post editor with images and
+an attached itinerary. Pages are refreshed with revalidatePath /
+revalidateTag after every change. Everything was tested in a browser
+against a local backend. I ran it on my laptop, checked each page and
+opened the PR.
+================================================
