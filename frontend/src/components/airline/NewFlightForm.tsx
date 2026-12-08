@@ -4,7 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Field, Input, Select } from '@/components/ui/Field';
+import { AirportPicker } from '@/components/pickers';
+import { Field, Input } from '@/components/ui/Field';
 import { Alert } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
 import { apiClient } from '@/lib/api/client';
@@ -30,7 +31,6 @@ export function NewFlightForm({ airports, iataCode }: { airports: Airport[]; iat
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const options = airports.map((a) => ({ value: a.iataCode, label: `${a.iataCode} – ${a.name}` }));
   const zone = (code: string) => airports.find((a) => a.iataCode === code)?.timeZone;
   const used = new Set(cabins.map((c) => c.cabinClass));
   const free = CABIN_CLASSES.filter((c) => !used.has(c));
@@ -82,10 +82,10 @@ export function NewFlightForm({ airports, iataCode }: { airports: Airport[]; iat
           </Field>
           <div className="hidden sm:block" />
           <Field label="From" htmlFor="nf-from" required>
-            <Select id="nf-from" required value={origin} onChange={(e) => setOrigin(e.target.value)} options={options} placeholder="Departure airport" />
+            <AirportPicker id="nf-from" required value={origin} onChange={setOrigin} options={airports} placeholder="Departure airport" />
           </Field>
           <Field label="To" htmlFor="nf-to" required>
-            <Select id="nf-to" required value={destination} onChange={(e) => setDestination(e.target.value)} options={options} placeholder="Arrival airport" />
+            <AirportPicker id="nf-to" required value={destination} onChange={setDestination} options={airports} exclude={origin} placeholder="Arrival airport" />
           </Field>
           <Field
             label="Departure (local time)"

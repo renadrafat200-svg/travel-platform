@@ -64,7 +64,8 @@ export default async function FlightsPage() {
             <h2 id="airlines-heading" className="text-xl font-bold text-slate-900">Airlines on our platform</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {airlines.items.map((a) => (
-                <li key={a.id} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <li key={a.id}>
+                  <Link href={`/airlines/${a.id}`} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-300">
                   {a.logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={a.logoUrl} alt="" className="h-10 w-10 rounded object-contain" loading="lazy" />
@@ -77,6 +78,7 @@ export default async function FlightsPage() {
                     <p className="truncate font-medium text-slate-900">{a.name}</p>
                     <p className="text-xs text-slate-500">{a.iataCode} · {a.country}</p>
                   </div>
+                  </Link>
                 </li>
               ))}
             </ul>

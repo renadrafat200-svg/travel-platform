@@ -4,7 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Field, Input, Select, Textarea } from '@/components/ui/Field';
+import { CountryPicker } from '@/components/pickers';
+import { Field, Input, Textarea } from '@/components/ui/Field';
 import { ImageUpload } from '@/components/ui/ImageUpload';
 import { Alert } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
@@ -66,12 +67,7 @@ export function AirlineProfileForm({ airline, countries }: { airline: Airline; c
               <Input id="ap-iata" value={airline.iataCode} disabled />
             </Field>
             <Field label="Country" htmlFor="ap-country" required>
-              <Select
-                id="ap-country"
-                value={form.country}
-                onChange={set('country')}
-                options={countries.map((c) => ({ value: c.code, label: `${c.name} (${c.code})` }))}
-              />
+              <CountryPicker id="ap-country" required value={form.country} onChange={(v) => setForm((f) => ({ ...f, country: v }))} options={countries} />
             </Field>
             <Field label="Website" htmlFor="ap-web">
               <Input id="ap-web" type="url" placeholder="https://" value={form.website} onChange={set('website')} />
