@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-/* Brand colours: use bg-brand-600, text-brand-700, border-brand-200, … */
+/*
+ * Travel Platform look ("airmail"):
+ *  - brand  = cobalt blue for actions and links (bg-brand-600, text-brand-700, …)
+ *  - ink    = night-flight navy for headings, the hero and the footer (bg-ink-900, text-ink-800)
+ *  - airmail red, used ONLY in the airmail stripe and tiny accents (text-airmail)
+ *  - paper  = the cool off-white page background
+ * Headings use Bricolage Grotesque (font-display), everything else Figtree (font-sans).
+ */
 @theme {
-  --color-brand-50: #eef7ff;
-  --color-brand-100: #d9edff;
-  --color-brand-200: #bce0ff;
-  --color-brand-300: #8eccff;
-  --color-brand-400: #59afff;
-  --color-brand-500: #338dfc;
-  --color-brand-600: #1d6ef1;
-  --color-brand-700: #1558dd;
-  --color-brand-800: #1847b3;
-  --color-brand-900: #1a3f8d;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #dfe6ff;
+  --color-brand-200: #c3cfff;
+  --color-brand-300: #9aacfd;
+  --color-brand-400: #6c80f8;
+  --color-brand-500: #4a5cf0;
+  --color-brand-600: #3442e2;
+  --color-brand-700: #2a33c4;
+  --color-brand-800: #252d9c;
+  --color-brand-900: #232b7a;
+
+  --color-ink-50: #f1f3fa;
+  --color-ink-100: #e2e6f3;
+  --color-ink-200: #c5cce6;
+  --color-ink-300: #98a3cd;
+  --color-ink-500: #4b5788;
+  --color-ink-700: #24305f;
+  --color-ink-800: #18224b;
+  --color-ink-900: #101838;
+
+  --color-airmail: #e23d3d;
+  --color-paper: #f6f7fb;
+
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* The red and blue diagonal band of an airmail envelope: <div className="airmail h-1" /> */
+@utility airmail {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-airmail) 0 14px,
+    transparent 14px 22px,
+    var(--color-brand-600) 22px 36px,
+    transparent 36px 44px
+  );
 }
 
 :root {
   color-scheme: light;
 }
 
-body {
-  background: #f8fafc;
-  color: #0f172a;
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink-900);
+    font-feature-settings: "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  h1 {
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: var(--color-brand-200);
+  }
+  :focus-visible {
+    outline-color: var(--color-brand-600);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

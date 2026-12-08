@@ -69,7 +69,7 @@ export function AccountActions({ account }: { account: AdminAccount }) {
   );
 
   return (
-    <div className="flex flex-wrap justify-end gap-1">
+    <div className="flex justify-end gap-1 whitespace-nowrap">
       {account.status === 'active' ? (
         <Button size="sm" variant="ghost" className="text-red-700" onClick={() => open('suspend')}>Suspend</Button>
       ) : (

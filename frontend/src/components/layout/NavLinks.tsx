@@ -18,9 +18,13 @@ export function NavLinks({ items, vertical, exact = [] }: { items: NavItem[]; ve
           href={l.href}
           aria-current={isActive(l.href) ? 'page' : undefined}
           className={cn(
-            'rounded-md text-sm font-medium whitespace-nowrap',
-            vertical ? 'block px-3 py-2' : 'px-3 py-2',
-            isActive(l.href) ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
+            'text-sm font-medium whitespace-nowrap transition-colors',
+            vertical ? 'block rounded-lg px-3 py-2' : 'relative rounded-md px-3 py-2',
+            isActive(l.href)
+              ? vertical
+                ? 'bg-brand-50 text-brand-700'
+                : 'text-brand-700 after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-brand-600'
+              : 'text-ink-700 hover:bg-ink-50 hover:text-ink-900',
           )}
         >
           {l.label}
