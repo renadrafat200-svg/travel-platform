@@ -32,7 +32,7 @@ export default async function FlightsPage() {
 
   return (
     <>
-      <section className="bg-gradient-to-br from-brand-700 via-brand-600 to-sky-500 px-4 pt-12 pb-14 sm:px-6">
+      <section className="bg-ink-900 px-4 pt-12 pb-14 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Find a flight</h1>
           <p className="mt-2 max-w-2xl text-white/90">
