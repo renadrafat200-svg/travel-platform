@@ -76,7 +76,12 @@ export async function apiClient<T>(path: string, options: ApiClientOptions = {})
     if (res.status === 403 && /change your (temporary )?password/i.test(errorMessage(body, ''))) {
       window.location.href = '/change-password';
     }
-    throw new ApiError(res.status, errorMessage(body), body as never);
+    // No JSON error body: the Next.js proxy could not reach the backend (not started, crashed, wrong BACKEND_URL)
+    const fallback =
+      res.status >= 500 && typeof body !== 'object'
+        ? 'The server is not reachable right now. Please try again in a moment.'
+        : undefined;
+    throw new ApiError(res.status, errorMessage(body, fallback), body as never);
   }
   return body as T;
 }

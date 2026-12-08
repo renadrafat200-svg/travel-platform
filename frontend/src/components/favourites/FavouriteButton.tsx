@@ -74,7 +74,7 @@ export function FavouriteButton({
 
   const label = saved ? 'Saved' : 'Save';
   return (
-    <button
+    <button suppressHydrationWarning
       type="button"
       onClick={toggle}
       disabled={busy || loading || (user !== null && saved === null)}

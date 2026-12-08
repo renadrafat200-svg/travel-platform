@@ -37,7 +37,7 @@ export function UserMenu() {
     <div className="flex items-center gap-1">
       {!user.mustChangePassword && <NotificationBellSlot />}
       <div ref={box} className="relative hidden md:block">
-        <button
+        <button suppressHydrationWarning
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-haspopup="menu"
@@ -66,7 +66,7 @@ export function UserMenu() {
                 </Link>
               ))
             )}
-            <button role="menuitem" onClick={() => logout()} className="mt-1 block w-full border-t border-slate-100 px-4 py-2 text-left text-sm text-red-700 hover:bg-red-50">
+            <button suppressHydrationWarning role="menuitem" onClick={() => logout()} className="mt-1 block w-full border-t border-slate-100 px-4 py-2 text-left text-sm text-red-700 hover:bg-red-50">
               Log out
             </button>
           </div>

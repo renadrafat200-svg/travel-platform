@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
+import { PasswordInput } from '@/components/account/PasswordInput';
 import { Field, Input } from '@/components/ui/Field';
 import { Alert } from '@/components/ui/States';
 import { apiClient } from '@/lib/api/client';
@@ -36,12 +37,14 @@ export function LoginForm() {
   return (
     <form onSubmit={submit} className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       {params.get('expired') && <Alert kind="info">Your session ended. Please log in again.</Alert>}
+      {params.get('reset') && <Alert kind="success">Your password was changed. Log in with the new password.</Alert>}
+      {params.get('deleted') && <Alert kind="info">Your account was deleted.</Alert>}
       {error && <Alert kind="error">{error}</Alert>}
       <Field label="Email" htmlFor="email" required>
         <Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
       </Field>
       <Field label="Password" htmlFor="password" required>
-        <Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+        <PasswordInput id="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
       </Field>
       <Button type="submit" loading={busy} className="w-full">Log in</Button>
       <p className="text-center text-sm text-slate-600">

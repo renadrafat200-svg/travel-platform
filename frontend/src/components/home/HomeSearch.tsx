@@ -64,10 +64,10 @@ export function HomeSearch({ airports, cities }: { airports: AirportOption[]; ci
   return (
     <div className="mx-auto w-full max-w-4xl">
       <div role="tablist" className="mb-3 flex max-w-xs gap-1 rounded-xl bg-white/15 p-1">
-        <button role="tab" aria-selected={tab === 'flights'} className={tabClass(tab === 'flights')} onClick={() => { setTab('flights'); setError(null); }}>
+        <button suppressHydrationWarning role="tab" aria-selected={tab === 'flights'} className={tabClass(tab === 'flights')} onClick={() => { setTab('flights'); setError(null); }}>
           Flights
         </button>
-        <button role="tab" aria-selected={tab === 'hotels'} className={tabClass(tab === 'hotels')} onClick={() => { setTab('hotels'); setError(null); }}>
+        <button suppressHydrationWarning role="tab" aria-selected={tab === 'hotels'} className={tabClass(tab === 'hotels')} onClick={() => { setTab('hotels'); setError(null); }}>
           Hotels
         </button>
       </div>
