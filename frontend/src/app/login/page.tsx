@@ -5,8 +5,8 @@ import { LoginForm } from './LoginForm';
 export const metadata: Metadata = { title: 'Log in', description: 'Log in to book flights and hotels and plan itineraries.' };
 
 /**
- * Minimal login from the base so everyone can test their pages.
- * Member 1 (Judy) owns /login: extend THIS file and LoginForm.tsx (do not create a second login page).
+ * ACC-03 login (Member 1, Judy). The backend's messages are shown as they are:
+ * wrong password, account locked for 15 minutes after 5 tries, suspended account.
  */
 export default function LoginPage() {
   return (

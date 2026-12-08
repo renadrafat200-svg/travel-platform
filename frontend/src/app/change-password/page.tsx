@@ -5,8 +5,8 @@ import { ChangePasswordForm } from './ChangePasswordForm';
 export const metadata: Metadata = { title: 'Change password', robots: { index: false } };
 
 /**
- * Minimal version from the base (the mustChangePassword redirect lands here).
- * Member 1 (Judy) owns this page: extend THIS file and ChangePasswordForm.tsx.
+ * ACC-07a / ACC-08 (Member 1, Judy): forced after an admin gave a temporary password
+ * (the mustChangePassword redirect lands here), also reachable from the profile.
  */
 export default async function ChangePasswordPage() {
   const { user } = await requireSession('any');

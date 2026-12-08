@@ -445,3 +445,28 @@ with FavouriteButton. It was tested in a browser against the local
 backend (login, wrong password, session renew, role pages, save/unsave,
 remove, phone menu, logout). I reviewed the PR before merging.
 ================================================
+================================================
+Date: 2026-12-08
+Student: Judy Elrayess (Member 1)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: registration, login, profile,
+password change/reset, delete account, email confirmation, admin area
+(accounts, moderators, airlines & hotels, bookings, reports, audit log,
+analytics) and the shared ReportButton
+
+Prompt:
+I am Judy (Member 1). Let's start step by step: tell me what to do and
+build my part of the Milestone 2 frontend.
+
+How the output was used:
+Claude built my pages on top of Renad's base (her API helpers and UI
+kit): /register, /login, /change-password, /account/profile,
+/account/delete, /verify-email, /forgot-password, /reset-password, the
+whole /admin area and <ReportButton> for Omar and Youssef K. It also
+changed the confirmation and reset emails to open the frontend pages.
+Everything was tested in a browser against a local backend (validation
+messages, duplicate email, one-time links, suspend/reactivate, temporary
+password shown once, moderator creation, deactivate/reactivate a
+provider, report moderation, a normal user blocked from /admin, phone
+width). I ran it on my laptop, checked each page and opened the PR.
+================================================
