@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FavouriteButton } from '@/components/favourites/FavouriteButton';
-import { HotelReviewsPlaceholder } from '@/components/hotels/Placeholders';
+import { HotelReviews } from '@/components/reviews/HotelReviews';
 import { PhotoGallery } from '@/components/hotels/PhotoGallery';
 import { PolicyView } from '@/components/hotels/PolicyView';
 import { RoomPicker } from '@/components/hotels/RoomPicker';
@@ -125,8 +125,7 @@ export default async function HotelPage({ params, searchParams }: { params: Para
             <h2 id="reviews-heading" className="mb-3 text-xl font-bold text-ink-900">
               Reviews
             </h2>
-            {/* PLACEHOLDER: replace with Omar's <HotelReviews hotelId={hotel.id} /> when it is on develop */}
-            <HotelReviewsPlaceholder hotelId={hotel.id} averageRating={hotel.averageRating} reviewCount={hotel.reviewCount} />
+            <HotelReviews hotelId={hotel.id} />
           </section>
         </div>
 

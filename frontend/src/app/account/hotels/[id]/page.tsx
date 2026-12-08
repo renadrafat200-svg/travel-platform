@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CancelReservation } from '@/components/hotels/CancelReservation';
 import { HoldTimer } from '@/components/hotels/HoldRoomsButton';
-import { ReviewFormPlaceholder } from '@/components/hotels/Placeholders';
 import { PolicyView } from '@/components/hotels/PolicyView';
+import { ReviewForm } from '@/components/reviews/ReviewForm';
 import { StaySummary } from '@/components/hotels/StaySummary';
 import { ButtonLink } from '@/components/ui/Button';
 import { Card, PageHeader } from '@/components/ui/Card';
@@ -125,8 +125,7 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
         )}
 
         {b.status === 'completed' && (
-          // PLACEHOLDER: replace with Omar's <ReviewForm bookingId={b.id} /> when it is on develop
-          <ReviewFormPlaceholder bookingId={b.id} hotelId={b.hotel.id} />
+          <ReviewForm bookingId={b.id} />
         )}
 
         {(b.status === 'confirmed' || b.status === 'pending') && (
