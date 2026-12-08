@@ -48,6 +48,7 @@ export default async function ManageFlightPage({ params }: { params: Promise<{ i
         actions={
           <>
             <ButtonLink href={`/flights/${flight.id}`} variant="secondary">Public page</ButtonLink>
+            <ButtonLink href={`/airline/flights/${flight.id}/bookings`} variant="secondary">Bookings</ButtonLink>
             <FileDownloadButton path={`/flights/${flight.id}/passengers/export`} size="md">
               Passenger list (CSV)
             </FileDownloadButton>
