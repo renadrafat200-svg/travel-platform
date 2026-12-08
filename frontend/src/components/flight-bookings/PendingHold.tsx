@@ -7,7 +7,18 @@ import { HoldCountdown } from '@/components/ui/HoldCountdown';
 import { checkoutHref } from '@/lib/flight-bookings';
 
 /** An unpaid booking whose seats are still held: timer plus the next step (passengers or payment) */
-export function PendingHold({ bookingId, expiresAt, detailsComplete }: { bookingId: string; expiresAt: string; detailsComplete: boolean }) {
+export function PendingHold({
+  bookingId,
+  expiresAt,
+  detailsComplete,
+  hideAction,
+}: {
+  bookingId: string;
+  expiresAt: string;
+  detailsComplete: boolean;
+  /** On the checkout page itself the button is not needed */
+  hideAction?: boolean;
+}) {
   const router = useRouter();
   const onExpire = useCallback(() => router.refresh(), [router]);
   return (
@@ -18,7 +29,7 @@ export function PendingHold({ bookingId, expiresAt, detailsComplete }: { booking
           <HoldCountdown expiresAt={expiresAt} onExpire={onExpire} />
         </div>
       </div>
-      {detailsComplete ? (
+      {hideAction ? null : detailsComplete ? (
         <ButtonLink href={checkoutHref(bookingId)}>Continue to payment</ButtonLink>
       ) : (
         <ButtonLink href={`/flights/book/${bookingId}`}>Add passengers</ButtonLink>
