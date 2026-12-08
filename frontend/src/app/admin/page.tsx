@@ -49,7 +49,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
     );
   }
   const maxDay = Math.max(1, ...data.bookings.perDay.map((d) => d.total));
-  const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
+  // The backend already sends a percentage (0–100)
+  const pct = (n: number) => `${n}%`;
 
   return (
     <>
