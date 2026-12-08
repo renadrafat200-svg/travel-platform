@@ -3,6 +3,8 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { ToastProvider } from '@/components/ui/Toast';
 import { AuthProvider } from '@/lib/auth/AuthProvider';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/figtree';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: 'Travel Platform' },
 };
 
-export const viewport: Viewport = { themeColor: '#1d6ef1' };
+export const viewport: Viewport = { themeColor: '#101838' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
