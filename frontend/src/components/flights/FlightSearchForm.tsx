@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { todayIso } from '@/components/ui/DatePicker';
+import { AirportPicker } from '@/components/pickers';
 import { Field, Input, Select } from '@/components/ui/Field';
 import { cn } from '@/lib/cn';
 import { CABIN_CLASSES, CABIN_LABELS, type Airport, type FlightSearchParams } from '@/lib/flights';
@@ -34,8 +35,6 @@ export function FlightSearchForm({
   const [cabinClass, setCabinClass] = useState<string>(initial?.cabinClass ?? 'economy');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-
-  const options = airports.map((a) => ({ value: a.iataCode, label: `${a.iataCode} – ${a.name}` }));
 
   const swap = () => {
     setFrom(to);
@@ -76,7 +75,7 @@ export function FlightSearchForm({
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
         <Field label="From" htmlFor="fs-from" className="lg:col-span-3">
-          <Select id="fs-from" required value={from} onChange={(e) => setFrom(e.target.value)} options={options} placeholder="Departure airport" />
+          <AirportPicker id="fs-from" required value={from} onChange={setFrom} options={airports} placeholder="Departure airport" />
         </Field>
         <div className="hidden lg:col-span-1 lg:flex lg:justify-center">
           <button type="button" onClick={swap} aria-label="Swap airports" className="mb-1 h-9 w-9 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-50">
@@ -84,7 +83,7 @@ export function FlightSearchForm({
           </button>
         </div>
         <Field label="To" htmlFor="fs-to" className="lg:col-span-3">
-          <Select id="fs-to" required value={to} onChange={(e) => setTo(e.target.value)} options={options} placeholder="Arrival airport" />
+          <AirportPicker id="fs-to" required value={to} onChange={setTo} options={airports} exclude={from} placeholder="Arrival airport" />
         </Field>
                 <Field label="Departure (local date)" htmlFor="fs-dep" className="lg:col-span-2">
           <Input

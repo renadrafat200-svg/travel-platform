@@ -25,21 +25,8 @@ export const SORT_OPTIONS: { value: string; label: string }[] = [
   { value: 'duration:asc', label: 'Shortest' },
 ];
 
-/** GET /api/airports */
-export interface Airport {
-  iataCode: string;
-  name: string;
-  cityId?: string;
-  countryCode?: string;
-  timeZone: string;
-}
-
-/** GET /api/countries */
-export interface Country {
-  code: string;
-  name: string;
-  currency: string;
-}
+/** Airport and Country live in lib/reference.ts (shared with hotels and itineraries) */
+export type { Airport, Country } from '@/lib/reference';
 
 /** One end of a flight: the airport's own local time plus its UTC offset (FLT-02) */
 export interface FlightPoint {

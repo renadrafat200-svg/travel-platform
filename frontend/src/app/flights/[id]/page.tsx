@@ -118,7 +118,11 @@ export default async function FlightDetailsPage({ params, searchParams }: Props)
           </div>
           <div>
             <dt className="font-medium text-slate-500">Airline</dt>
-            <dd className="text-slate-900">{flight.airline.name} ({flight.airline.iataCode})</dd>
+            <dd className="text-slate-900">
+              <Link href={`/airlines/${flight.airline.id}`} className="text-brand-700 hover:underline">
+                {flight.airline.name} ({flight.airline.iataCode})
+              </Link>
+            </dd>
           </div>
         </dl>
       </Card>
