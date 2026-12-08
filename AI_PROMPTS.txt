@@ -470,8 +470,7 @@ password shown once, moderator creation, deactivate/reactivate a
 provider, report moderation, a normal user blocked from /admin, phone
 width). I ran it on my laptop, checked each page and opened the PR.
 ================================================
-================================================
-Date: 2026-12-08
+=========================================Date: 2026-12-08
 Student: Obay Habbash (Member 4)
 Tool: Claude
 Related Requirement: Milestone 2 frontend: hotels (search, hotel page,
@@ -502,4 +501,33 @@ and expiry, cancel with refund, bookable dates, blocks, calendar,
 cancelling for a guest, backend error messages, phone width with no
 sideways scrolling). lint, typecheck and build pass. I ran it on my
 laptop, checked each page and opened the PR.
+=======
+Date: 2026-12-08
+Student: Nadeen Yasser (Member 3)
+Tool: Claude
+Related Requirement: Milestone 2 frontend for flight bookings: booking
+flow with seat hold and passenger details (FLT-22/23), My flights
+(FLT-25), booking details with e-ticket download (FLT-24), cancellation
+with refund preview (FLT-26), seat selection (FLT-28, optional) and the
+airline moderator's bookings list (FLT-29)
+
+Prompt:
+I am Nadeen (Member 3). Build everything my part needs for the
+Milestone 2 frontend.
+
+How the output was used:
+Claude built the pages on top of the shared API helpers and UI kit,
+following the PDF's rendering rules (Dynamic SSR for booking pages and
+the moderator dashboard, client components only for the form, timer,
+seat map and cancel dialog): /flights/book (review and 10-minute hold),
+/flights/book/[id] (passengers with passport/ID, date of birth and extra
+bags, live hold timer, review, "Continue to payment" to Member 6's
+checkout), /account/flights (Upcoming / Past / Cancelled),
+/account/flights/[id] (e-ticket PDF, cancel with the refund shown before
+confirming, release an unpaid hold), /account/flights/[id]/seats and
+/airline/flights/[id]/bookings with a status filter and the CSV export.
+I tested the whole flow in a browser against a local backend (round
+trip with an infant, validation, totals with extra bags, payment
+confirmation, seat choice, 100% refund tier, moderator view, a user
+blocked from the airline page, phone width) before opening the PR.
 ================================================
