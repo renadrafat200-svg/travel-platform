@@ -91,7 +91,7 @@ that returned 500 instead of 400. Submitted the work as four pull
 requests (seat holds, cancellation, e-ticket, moderator views) and
 re-ran the concurrency test against Atlas (PASS).
 ================================================
-'@ | Add-Content -Path AI_PROMPTS.txt -Encoding ascii================================================
+================================================
 Date: 2026-11-17
 Student: Hamza
 Tool: Claude
@@ -469,4 +469,37 @@ messages, duplicate email, one-time links, suspend/reactivate, temporary
 password shown once, moderator creation, deactivate/reactivate a
 provider, report moderation, a normal user blocked from /admin, phone
 width). I ran it on my laptop, checked each page and opened the PR.
+================================================
+================================================
+Date: 2026-12-08
+Student: Obay Habbash (Member 4)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: hotels (search, hotel page,
+room choice, 10-minute hold and booking), my hotel reservations, the
+hotel moderator area (dashboard, profile and photos, policies, rooms,
+bookable dates and blocks, calendar, reservations), admin "new hotel",
+and the shared HotelSearchForm and HotelCard
+
+Prompt:
+I am Obay (Member 4). Here are Renad's Milestone 2 instructions for my
+part: build the shared components first, then the public hotel pages,
+my reservations and the hotel moderator area on feature/FE-hotels,
+following the frontend rules.
+
+How the output was used:
+Claude built my pages on Renad's base (API helpers, useUser,
+requireSession and the UI kit): <HotelSearchForm> and <HotelCard> for
+Youssef K. and the favourites page, /hotels (static, refreshed hourly),
+/hotels/search, /hotels/[id], /hotels/book with the hold countdown,
+/account/hotels and /account/hotels/[id] (refund preview before
+cancelling), the /hotel/* moderator pages and /admin/hotels/new.
+Teammates' components that are not merged yet (HotelReviews,
+ReviewForm, PoliciesStep, PaymentStep) are clearly marked placeholders
+in components/hotels/Placeholders.tsx. It was tested in a browser
+against a local backend as a guest, a traveller, a hotel moderator and
+an admin (72 checks: search and filters, choosing several rooms, hold
+and expiry, cancel with refund, bookable dates, blocks, calendar,
+cancelling for a guest, backend error messages, phone width with no
+sideways scrolling). lint, typecheck and build pass. I ran it on my
+laptop, checked each page and opened the PR.
 ================================================
