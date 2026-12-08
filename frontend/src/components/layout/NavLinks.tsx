@@ -23,7 +23,7 @@ export function NavLinks({ items, vertical, exact = [] }: { items: NavItem[]; ve
             isActive(l.href)
               ? vertical
                 ? 'bg-brand-50 text-brand-700'
-                : 'text-brand-700 after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-brand-600'
+                : 'text-brand-700 after:absolute after:inset-x-3 after:-bottom-[14px] after:h-0.5 after:rounded-full after:bg-brand-600'
               : 'text-ink-700 hover:bg-ink-50 hover:text-ink-900',
           )}
         >
