@@ -18,7 +18,7 @@ export function Tabs({ tabs, initial }: { tabs: { id: string; label: ReactNode; 
     <div>
       <div role="tablist" className="mb-4 flex overflow-x-auto border-b border-slate-200">
         {tabs.map((t) => (
-          <button key={t.id} role="tab" aria-selected={t.id === active} onClick={() => setActive(t.id)} className={tabClass(t.id === active)}>
+          <button suppressHydrationWarning key={t.id} role="tab" aria-selected={t.id === active} onClick={() => setActive(t.id)} className={tabClass(t.id === active)}>
             {t.label}
           </button>
         ))}

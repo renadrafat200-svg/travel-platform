@@ -76,7 +76,7 @@ export function ImageUpload({
           <div key={src} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={files[i]?.name ?? ''} className="h-24 w-24 rounded-lg border border-slate-200 object-cover" />
-            <button
+            <button suppressHydrationWarning
               type="button"
               onClick={() => remove(i)}
               aria-label={`Remove ${files[i]?.name ?? 'image'}`}
@@ -99,7 +99,7 @@ export function ImageUpload({
           max 5 MB
         </label>
       </div>
-      <input
+      <input suppressHydrationWarning
         id={id}
         type="file"
         accept="image/jpeg,image/png"

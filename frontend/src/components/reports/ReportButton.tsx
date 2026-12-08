@@ -75,7 +75,7 @@ export function ReportButton({ type, id, className }: { type: ReportTargetType; 
 
   return (
     <>
-      <button
+      <button suppressHydrationWarning
         type="button"
         onClick={start}
         className={cn('inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-red-700', className)}
@@ -98,7 +98,7 @@ export function ReportButton({ type, id, className }: { type: ReportTargetType; 
           <legend className="mb-2 text-sm text-slate-600">Why are you reporting it? An administrator will review it.</legend>
           {REASONS.map((r) => (
             <label key={r.value} className="flex items-center gap-2 text-sm text-slate-800">
-              <input type="radio" name="report-reason" value={r.value} checked={reason === r.value} onChange={() => setReason(r.value)} className="accent-brand-600" />
+              <input suppressHydrationWarning type="radio" name="report-reason" value={r.value} checked={reason === r.value} onChange={() => setReason(r.value)} className="accent-brand-600" />
               {r.label}
             </label>
           ))}

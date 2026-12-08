@@ -18,7 +18,7 @@ export function MobileMenu() {
   const area = user && !user.mustChangePassword ? AREA_NAV[AREA_OF[user.role]] : [];
   return (
     <div className="md:hidden">
-      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu" className="rounded-md p-2 text-xl text-slate-700 hover:bg-slate-100">
+      <button suppressHydrationWarning onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu" className="rounded-md p-2 text-xl text-slate-700 hover:bg-slate-100">
         {open ? '✕' : '☰'}
       </button>
       {open && (
@@ -37,7 +37,7 @@ export function MobileMenu() {
               {area.map((l) => (
                 <Link key={l.href} href={l.href} className="block rounded-md px-3 py-2 text-base text-slate-800 hover:bg-slate-50">{l.label}</Link>
               ))}
-              <button onClick={() => logout()} className="mt-2 block w-full rounded-md px-3 py-2 text-left text-base text-red-700 hover:bg-red-50">Log out</button>
+              <button suppressHydrationWarning onClick={() => logout()} className="mt-2 block w-full rounded-md px-3 py-2 text-left text-base text-red-700 hover:bg-red-50">Log out</button>
             </>
           ) : (
             <div className="mt-3 flex gap-2 border-t border-slate-100 pt-3">

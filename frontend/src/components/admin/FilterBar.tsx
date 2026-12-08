@@ -10,7 +10,7 @@ export function FilterBar({ action, children, resetHref }: { action: string; chi
     <form action={action} method="get" className="mb-5 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       {children}
       <div className="flex gap-2">
-        <button type="submit" className={buttonClasses('primary', 'md')}>Apply</button>
+        <button suppressHydrationWarning type="submit" className={buttonClasses('primary', 'md')}>Apply</button>
         {resetHref && (
           <a href={resetHref} className={buttonClasses('ghost', 'md')}>Clear</a>
         )}

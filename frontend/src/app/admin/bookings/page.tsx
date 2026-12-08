@@ -62,7 +62,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
         {tab('hotel', 'Hotels')}
       </nav>
       <FilterBar action="/admin/bookings" resetHref={`/admin/bookings?type=${type}`}>
-        <input type="hidden" name="type" value={type} />
+        <input suppressHydrationWarning type="hidden" name="type" value={type} />
         <FilterSelect label="Status" name="status" defaultValue={query.status} options={STATUSES} />
         <FilterSelect
           label={type === 'flight' ? 'Airline' : 'Hotel'}

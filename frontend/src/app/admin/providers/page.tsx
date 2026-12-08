@@ -52,7 +52,7 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Se
         {tab('hotel', 'Hotels')}
       </nav>
       <form action="/admin/providers" className="mb-4 flex gap-2">
-        <input type="hidden" name="type" value={type} />
+        <input suppressHydrationWarning type="hidden" name="type" value={type} />
         <input
           name="search"
           defaultValue={search}
