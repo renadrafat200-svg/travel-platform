@@ -41,5 +41,8 @@ Before opening a PR: `npm run lint && npm run typecheck && npm run build`.
 | `/terms`, `/privacy` | Static |
 | `/account/*`, `/airline/*`, `/hotel/*`, `/admin/*` | Dynamic SSR (layouts check the role) |
 | `/account/favourites` | Dynamic SSR, remove button is a Client Component |
+| `/hotels` | Static + ISR (1 h), search form is a Client Component |
+| `/hotels/search`, `/hotels/[id]` | Dynamic SSR (depend on the search and dates); room picker is a Client Component |
+| `/hotels/book` | Dynamic SSR, travellers only; hold and countdown are Client Components |
 
 Never store tokens in localStorage; login is the backend's httpOnly cookies only.
