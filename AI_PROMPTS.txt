@@ -554,6 +554,38 @@ revalidateTag after every change. Everything was tested in a browser
 against a local backend. I ran it on my laptop, checked each page and
 opened the PR.
 ================================================
+
+================================================
+Date: 2026-12-09
+Student: Youssef Samy (Member 6)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: policies before payment
+(PAY-02), Stripe card payment (PAY-01), refunds (PAY-03) and
+notifications with the header bell (GEN-01)
+
+Prompt:
+You did the backend of my project before, now do my part of the
+frontend. (I pasted the Milestone 2 task list for Member 6: the shared
+<PoliciesStep> and <PaymentStep>, plugging them into the hotel booking,
+/checkout/result, /account/refunds, /account/refunds/[id],
+/account/notifications and the notification bell.)
+
+How the output was used:
+Claude read the backend controllers and the shared frontend base, then
+built components/payments/<PoliciesStep> (airline cancellation and
+baggage or hotel policies, "I accept" checkbox) and <PaymentStep>
+(Stripe Elements CardElement so the card number only goes to Stripe,
+<Money> and <HoldCountdown>, locked until the policies are accepted,
+"Processing…", Stripe's decline reason with "Try again" through
+POST /api/payments/:id/retry, then polling until the webhook confirms the
+booking). It replaced Obay's placeholders in /hotels/book, added
+/checkout/flight/[id] for Nadeen's "Continue to payment" link, and built
+/checkout/result, the refunds pages, the notifications page with an
+unread filter and the bell in NotificationBellSlot (30 s refresh,
+latest 5, mark all as read, phone layout). lint, typecheck and build
+pass. I tested the payment flow with the Stripe test cards on my laptop
+before opening the PR.
+================================================
 Date: 2026-12-09
 Student: Youssef Khaled (Member 7)
 Tool: Claude

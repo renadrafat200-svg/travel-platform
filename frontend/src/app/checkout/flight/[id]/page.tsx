@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { CancellationRulesList } from '@/components/flights/PolicyView';
-import { PaymentStepPlaceholder, PoliciesStepPlaceholder } from '@/components/payments/Placeholders';
+import { PaymentStep, PoliciesStep } from '@/components/payments';
 import { PendingHold } from '@/components/flight-bookings/PendingHold';
 import { Card, PageHeader } from '@/components/ui/Card';
 import { Money } from '@/components/ui/Money';
@@ -11,14 +10,12 @@ import { apiServer } from '@/lib/api/server';
 import { ApiError } from '@/lib/api/types';
 import { requireSession } from '@/lib/auth/session';
 import { formatUtc, holdActive, type FlightBooking } from '@/lib/flight-bookings';
-import type { FlightDetails } from '@/lib/flights';
 
 export const metadata: Metadata = { title: 'Checkout', robots: { index: false } };
 
 /**
  * Flight checkout (Nadeen's "Continue to payment" leads here): the held booking, the rules to accept,
- * then the card payment. The two steps are Youssef Samy's components; until they are merged the
- * page shows marked placeholders. Dynamic SSR.
+ * then the card payment (Youssef Samy's PoliciesStep and PaymentStep). Dynamic SSR.
  */
 export default async function FlightCheckoutPage({ params }: { params: Promise<{ id: string }> }) {
   await requireSession(['user']);
@@ -37,10 +34,6 @@ export default async function FlightCheckoutPage({ params }: { params: Promise<{
   if (!booking.detailsComplete) redirect(`/flights/book/${booking.id}`);
 
   const active = holdActive(booking);
-  const details = await Promise.all(
-    booking.flights.map((f) => apiServer<FlightDetails>(`/flights/${encodeURIComponent(f.flightId)}`).catch(() => null)),
-  );
-  const policy = details.find((d) => d?.cancellationPolicy)?.cancellationPolicy;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
@@ -59,13 +52,9 @@ export default async function FlightCheckoutPage({ params }: { params: Promise<{
           <div className="space-y-5">
             <PendingHold bookingId={booking.id} expiresAt={booking.holdExpiresAt!} detailsComplete={false} hideAction />
 
-            {/* PLACEHOLDER: replace with Youssef Samy's <PoliciesStep type="flight" bookingId={booking.id} /> */}
-            <PoliciesStepPlaceholder type="flight" bookingId={booking.id}>
-              {policy ? <CancellationRulesList policy={policy} /> : 'The airline has not set refund rules for this flight.'}
-            </PoliciesStepPlaceholder>
+            <PoliciesStep type="flight" bookingId={booking.id} />
 
-            {/* PLACEHOLDER: replace with Youssef Samy's <PaymentStep type="flight" bookingId={booking.id} amount={booking.totalAmount} holdExpiresAt={booking.holdExpiresAt!} /> */}
-            <PaymentStepPlaceholder type="flight" bookingId={booking.id} amount={booking.totalAmount} holdExpiresAt={booking.holdExpiresAt!} />
+            <PaymentStep type="flight" bookingId={booking.id} amount={booking.totalAmount} holdExpiresAt={booking.holdExpiresAt!} />
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
