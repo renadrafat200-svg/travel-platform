@@ -45,10 +45,6 @@ with passenger counts, cabin class, price filters, sorting and
 pagination. I tested creating and searching a flight in Swagger and
 committed it.
 ================================================
-================================================
-=========================
-@'
-================================================
 Date: 2026-11-12
 Student: Nadeen Yasser
 Tool: Claude
@@ -91,9 +87,8 @@ that returned 500 instead of 400. Submitted the work as four pull
 requests (seat holds, cancellation, e-ticket, moderator views) and
 re-ran the concurrency test against Atlas (PASS).
 ================================================
-'@ | Add-Content -Path AI_PROMPTS.txt -Encoding ascii================================================
 Date: 2026-11-17
-Student: Hamza
+Student: Obay Habbash (Member 4)
 Tool: Claude
 Related Requirement: HTL-01 to HTL-23, GEN-08 (hotel photos), PAY-04
 
@@ -116,7 +111,6 @@ partial reservations are impossible. It was tested end to end (131
 checks, including 20 parallel requests for the same room: exactly 1
 succeeded). I reviewed the code, ran it against our Atlas database
 and ran scripts/check-room-race.js before opening the pull requests.
-================================================
 ================================================
 Date: 2026-11-05
 Student: Judy Elrayess
@@ -174,7 +168,6 @@ tested it in Swagger (created a test hotel and airline, deactivated
 and reactivated them, checked search, audit log and 403 for normal
 users) and opened the PR.
 ================================================
-================================================
 Date: 2026-11-18
 Student: Youssef Samy
 Tool: Claude
@@ -192,7 +185,6 @@ PATCH :id/read and PATCH read-all, and filled the notify TODOs left by
 Members 1-4 (booking confirmed/cancelled, flight cancelled, schedule
 change, account suspend/reactivate, provider deactivation, reports).
 I checked it built, started the API and called every endpoint.
-================================================
 ================================================
 Date: 2026-11-18
 Student: Youssef Samy
@@ -417,4 +409,255 @@ after npm audit showed a high-severity issue (PR #48), fixed the
 missing "payment failed" notification and a lint warning (PRs #39,
 #40), and finished the README and this log (PR #50). I reviewed and
 merged each PR, then merged develop into main with Nadeen's approval.
+================================================
+
+================================================
+MILESTONE 2 (Next.js frontend)
+================================================
+Date: 2026-12-03
+Student: Renad Raafat (Team leader)
+Tool: Claude
+Related Requirement: Milestone 2 base (setup, API helper, auth, layout,
+UI kit), home, terms, privacy, favourites (bonus)
+
+Prompt:
+Split Milestone 2 between all seven of us without missing anything. /
+Finish my part as team leader.
+
+How the output was used:
+Claude wrote the work split (one section per member, shared pieces with
+ready-by dates and a requirement checklist) and built my base on
+feature/FE-base: the Next.js + TypeScript + Tailwind project on port
+3001 with the /api rewrite, apiServer/apiClient with one refresh on 401,
+the middleware and /api/auth/renew step for expired sessions, role
+layouts, useUser(), header/footer/phone menu, the UI kit, the home page
+(ISR), terms, privacy, 404/403/error pages, a minimal login and
+change-password for testing (Judy extends them), and /account/favourites
+with FavouriteButton. It was tested in a browser against the local
+backend (login, wrong password, session renew, role pages, save/unsave,
+remove, phone menu, logout). I reviewed the PR before merging.
+================================================
+Date: 2026-12-08
+Student: Judy Elrayess (Member 1)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: registration, login, profile,
+password change/reset, delete account, email confirmation, admin area
+(accounts, moderators, airlines & hotels, bookings, reports, audit log,
+analytics) and the shared ReportButton
+
+Prompt:
+I am Judy (Member 1). Let's start step by step: tell me what to do and
+build my part of the Milestone 2 frontend.
+
+How the output was used:
+Claude built my pages on top of Renad's base (her API helpers and UI
+kit): /register, /login, /change-password, /account/profile,
+/account/delete, /verify-email, /forgot-password, /reset-password, the
+whole /admin area and <ReportButton> for Omar and Youssef K. It also
+changed the confirmation and reset emails to open the frontend pages.
+Everything was tested in a browser against a local backend (validation
+messages, duplicate email, one-time links, suspend/reactivate, temporary
+password shown once, moderator creation, deactivate/reactivate a
+provider, report moderation, a normal user blocked from /admin, phone
+width). I ran it on my laptop, checked each page and opened the PR.
+================================================
+Date: 2026-12-08
+Student: Obay Habbash (Member 4)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: hotels (search, hotel page,
+room choice, 10-minute hold and booking), my hotel reservations, the
+hotel moderator area (dashboard, profile and photos, policies, rooms,
+bookable dates and blocks, calendar, reservations), admin "new hotel",
+and the shared HotelSearchForm and HotelCard
+
+Prompt:
+I am Obay (Member 4). Here are Renad's Milestone 2 instructions for my
+part: build the shared components first, then the public hotel pages,
+my reservations and the hotel moderator area on feature/FE-hotels,
+following the frontend rules.
+
+How the output was used:
+Claude built my pages on Renad's base (API helpers, useUser,
+requireSession and the UI kit): <HotelSearchForm> and <HotelCard> for
+Youssef K. and the favourites page, /hotels (static, refreshed hourly),
+/hotels/search, /hotels/[id], /hotels/book with the hold countdown,
+/account/hotels and /account/hotels/[id] (refund preview before
+cancelling), the /hotel/* moderator pages and /admin/hotels/new.
+Teammates' components that are not merged yet (HotelReviews,
+ReviewForm, PoliciesStep, PaymentStep) are clearly marked placeholders
+in components/hotels/Placeholders.tsx. It was tested in a browser
+against a local backend as a guest, a traveller, a hotel moderator and
+an admin (72 checks: search and filters, choosing several rooms, hold
+and expiry, cancel with refund, bookable dates, blocks, calendar,
+cancelling for a guest, backend error messages, phone width with no
+sideways scrolling). lint, typecheck and build pass. I ran it on my
+laptop, checked each page and opened the PR.
+================================================
+Date: 2026-12-08
+Student: Malak Ehab (Member 2)
+Tool: Claude
+Related Requirement: Milestone 2 flights frontend: flight search, results,
+filters and sorting, round trip, flight details (FLT-11, FLT-12, FLT-15,
+FLT-17) and the airline moderator pages: dashboard, new flight, manage
+flight (schedule, cabins, cancel, passenger CSV), airline profile and
+logo, baggage and refund policies (FLT-01, FLT-03 to FLT-08)
+
+Prompt:
+I'm Member 2. Walk me through my Milestone 2 part step by step, so I can
+build each page myself and understand it. / Make the moderator account
+and do the rest.
+
+How the output was used:
+Claude planned my pages from the backend endpoints I built in Milestone 1
+and Renad's base, on feature/FLT-11-flights-frontend. I built the first
+pages step by step with it: the shared types in lib/flights.ts, the
+search form, /flights (Static + ISR) and /flights/search (Dynamic SSR,
+filters, sorting, pagination and the 3-step round trip in the URL).
+Claude then wrote the remaining pages into my project: /flights/[id]
+(Dynamic SSR, cabins, baggage and refund rules), and the /airline pages
+(dashboard with status tabs, new flight with cabins in local airport
+time, manage flight, profile with logo upload, policies with the same
+checks as the backend). Later Claude added the shared pickers, the
+public airline page and the admin New airline form. I tested all pages
+in the browser against the local backend as a guest, a traveller and an
+airline moderator, and reviewed the code before opening the PRs.
+================================================
+Date: 2026-12-08
+Student: Nadeen Yasser (Member 3)
+Tool: Claude
+Related Requirement: Milestone 2 frontend for flight bookings: booking
+flow with seat hold and passenger details (FLT-22/23), My flights
+(FLT-25), booking details with e-ticket download (FLT-24), cancellation
+with refund preview (FLT-26), seat selection (FLT-28, optional) and the
+airline moderator's bookings list (FLT-29)
+
+Prompt:
+I am Nadeen (Member 3). Build everything my part needs for the
+Milestone 2 frontend.
+
+How the output was used:
+Claude built the pages on top of the shared API helpers and UI kit,
+following the PDF's rendering rules (Dynamic SSR for booking pages and
+the moderator dashboard, client components only for the form, timer,
+seat map and cancel dialog): /flights/book (review and 10-minute hold),
+/flights/book/[id] (passengers with passport/ID, date of birth and extra
+bags, live hold timer, review, "Continue to payment" to Member 6's
+checkout), /account/flights (Upcoming / Past / Cancelled),
+/account/flights/[id] (e-ticket PDF, cancel with the refund shown before
+confirming, release an unpaid hold), /account/flights/[id]/seats and
+/airline/flights/[id]/bookings with a status filter and the CSV export.
+I tested the whole flow in a browser against a local backend (round
+trip with an infant, validation, totals with extra bags, payment
+confirmation, seat choice, 100% refund tier, moderator view, a user
+blocked from the airline page, phone width) before opening the PR.
+================================================
+Date: 2026-12-09
+Student: Omar Ahmed Abdelkareem (Member 5)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: hotel reviews (HTL-23, HTL-24,
+bonus HTL-26 replies) and the travel blog (BLG-01..10, bonus BLG-13)
+
+Prompt:
+I am Omar (Member 5). Tell me what to do and build my part of the
+Milestone 2 frontend.
+
+How the output was used:
+Claude built my pages on top of the shared base: <ReviewForm> and
+<HotelReviews> (now used on Obay's reservation and hotel pages instead of
+his placeholders), /hotels/[id]/reviews, /account/reviews, /hotel/reviews
+(moderator replies), /blog with search and tag filter, /blog/[id] (ISR,
+with likes, comments, report and favourite buttons), /blog/tags/[tag],
+/authors/[id] (ISR), /account/posts and the post editor with images and
+an attached itinerary. Pages are refreshed with revalidatePath /
+revalidateTag after every change. Everything was tested in a browser
+against a local backend. I ran it on my laptop, checked each page and
+opened the PR.
+================================================
+Date: 2026-12-09
+Student: Youssef Samy (Member 6)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: policies before payment
+(PAY-02), Stripe card payment (PAY-01), refunds (PAY-03) and
+notifications with the header bell (GEN-01)
+
+Prompt:
+You did the backend of my project before, now do my part of the
+frontend. (I pasted the Milestone 2 task list for Member 6: the shared
+<PoliciesStep> and <PaymentStep>, plugging them into the hotel booking,
+/checkout/result, /account/refunds, /account/refunds/[id],
+/account/notifications and the notification bell.)
+
+How the output was used:
+Claude read the backend controllers and the shared frontend base, then
+built components/payments/<PoliciesStep> (airline cancellation and
+baggage or hotel policies, "I accept" checkbox) and <PaymentStep>
+(Stripe Elements CardElement so the card number only goes to Stripe,
+<Money> and <HoldCountdown>, locked until the policies are accepted,
+"Processing…", Stripe's decline reason with "Try again" through
+POST /api/payments/:id/retry, then polling until the webhook confirms the
+booking). It replaced Obay's placeholders in /hotels/book, added
+/checkout/flight/[id] for Nadeen's "Continue to payment" link, and built
+/checkout/result, the refunds pages, the notifications page with an
+unread filter and the bell in NotificationBellSlot (30 s refresh,
+latest 5, mark all as read, phone layout). lint, typecheck and build
+pass. I tested the payment flow with the Stripe test cards on my laptop
+before opening the PR.
+================================================
+Date: 2026-12-09
+Student: Youssef Khaled (Member 7)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: itineraries, budgets and
+sharing (ITN-01..21, ITN-25, ITN-26, bonuses ITN-27 attached bookings
+and ITN-28 PDF)
+
+Prompt:
+I am Youssef K. (Member 7). Here are Renad's Milestone 2 instructions
+for my part (itineraries, budgets, sharing). Build it.
+
+How the output was used:
+Claude built my pages on the shared base and the other members' pieces:
+/account/itineraries (my list), /account/itineraries/new (title,
+several countries with CountryPicker chips, start date),
+/account/itineraries/[id] (days, city groups with subtotals, budget
+summary in a currency I pick with the rates date, public/private
+switch, delete with a confirm dialog, "cloned from", hotels for a city
+group with HotelCard, flights with FlightCard and bookingHref, attached
+bookings and PDF), the editor /account/itineraries/[id]/edit (days with
+up/down reorder, activities with images, budget entries, transport
+between cities, activity ideas from AttractionPicker/AttractionsList),
+/itineraries (public search) and /itineraries/[id] (ISR with
+generateMetadata, clone that sends a guest to login first, PDF,
+favourite and report buttons). The account pages are Dynamic SSR; every
+change calls refreshItineraryPages (revalidatePath) so the public page
+updates at once. lint, typecheck and build pass.
+================================================
+Date: 2026-12-10
+Student: Renad Raafat (Team leader)
+Tool: Claude
+Related Requirement: Milestone 2 final check (every page, every role,
+optional bonuses), checkout page and Change flight (FLT-27 bonus),
+merge conflicts, README
+
+Prompt:
+Do the checkout page and change flight as the team leader. / Where is
+the conflict? / Now the whole team finished everything: check each
+element and also check the bonuses, and if something is not done, do it.
+
+How the output was used:
+Claude built /checkout/flight/[id] (Nadeen's "Continue to payment") and
+the Change flight dialog, then helped me resolve the conflicts between
+Youssef S.'s and Youssef K.'s PRs. For the final check it built develop
+(lint, typecheck, build), seeded a local database through the API and
+opened every page as a guest, a traveller, an airline moderator, a hotel
+moderator and an admin, on a laptop and a phone width: no page errors,
+no console errors, no sideways scrolling, every wrong role sent to 403
+or login. It ran the cross-member flows end to end (flight search ->
+hold -> passengers -> checkout; hotel -> rooms -> hold -> policies ->
+payment; a signed test webhook confirming the bookings; e-ticket PDF,
+seats, change flight, cancel with refund preview, refunds and
+notifications with the bell; itinerary create -> days, activities,
+budget, transport -> public -> search -> clone -> PDF). All optional
+bonuses were already built. It removed the last unused placeholder file,
+cleaned up this log and added the frontend run steps, the rendering
+table and the bonus pages to the README. I reviewed and merged the PR.
 ================================================

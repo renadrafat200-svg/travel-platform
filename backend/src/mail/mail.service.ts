@@ -55,6 +55,11 @@ export class MailService {
         return url.replace(/\/$/, '');
     }
 
+    /** The public address of the Next.js frontend, used for links people open in a browser */
+    get frontendUrl(): string {
+        return (this.config.get<string>('FRONTEND_URL') || 'http://localhost:3001').replace(/\/$/, '');
+    }
+
     async send(message: MailMessage): Promise<boolean> {
         if (!this.transporter) {
             this.logger.log(`[not sent] To: ${message.to} | Subject: ${message.subject}\n${message.text}`);

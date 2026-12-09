@@ -40,7 +40,8 @@ export class EmailAuthService {
         if (!user || user.emailVerified) return;
         const token = await this.newToken(user._id, AuthTokenType.VERIFY_EMAIL, VERIFY_EMAIL_HOURS * 60);
         if (!token) return; // one was sent less than a minute ago
-        const link = `${this.mail.baseUrl}/api/auth/verify-email?token=${token}`;
+        // Opens the frontend page, which calls GET /api/auth/verify-email
+        const link = `${this.mail.frontendUrl}/verify-email?token=${token}`;
         await this.mail.send({
             to: user.email,
             subject: 'Confirm your email address',
@@ -82,16 +83,17 @@ export class EmailAuthService {
         if (user && user.status === AccountStatus.ACTIVE) {
             const token = await this.newToken(user._id, AuthTokenType.RESET_PASSWORD, RESET_PASSWORD_MINUTES);
             if (token) {
-                const link = `${this.mail.baseUrl}/api/docs#/Auth/AuthController_resetPassword`;
+                const link = `${this.mail.frontendUrl}/reset-password?token=${token}`;
                 await this.mail.send({
                     to: user.email,
                     subject: 'Reset your password',
                     text:
                         `Hello ${user.firstName},\n\n` +
                         `Someone (hopefully you) asked to reset the password of your Travel Platform account.\n\n` +
-                        `Your reset code: ${token}\n\n` +
-                        `Use it with POST /api/auth/reset-password (${link}) within ${RESET_PASSWORD_MINUTES} minutes. ` +
-                        `It works only once. If you did not ask for this, ignore this email: your password stays the same.`,
+                        `Choose a new password here: ${link}\n\n` +
+                        `(Or enter this reset code on the reset page: ${token})\n\n` +
+                        `The link works for ${RESET_PASSWORD_MINUTES} minutes and only once. ` +
+                        `If you did not ask for this, ignore this email: your password stays the same.`,
                 });
             }
         }
