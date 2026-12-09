@@ -45,10 +45,6 @@ with passenger counts, cabin class, price filters, sorting and
 pagination. I tested creating and searching a flight in Swagger and
 committed it.
 ================================================
-================================================
-=========================
-@'
-================================================
 Date: 2026-11-12
 Student: Nadeen Yasser
 Tool: Claude
@@ -91,9 +87,8 @@ that returned 500 instead of 400. Submitted the work as four pull
 requests (seat holds, cancellation, e-ticket, moderator views) and
 re-ran the concurrency test against Atlas (PASS).
 ================================================
-================================================
 Date: 2026-11-17
-Student: Hamza
+Student: Obay Habbash (Member 4)
 Tool: Claude
 Related Requirement: HTL-01 to HTL-23, GEN-08 (hotel photos), PAY-04
 
@@ -116,7 +111,6 @@ partial reservations are impossible. It was tested end to end (131
 checks, including 20 parallel requests for the same room: exactly 1
 succeeded). I reviewed the code, ran it against our Atlas database
 and ran scripts/check-room-race.js before opening the pull requests.
-================================================
 ================================================
 Date: 2026-11-05
 Student: Judy Elrayess
@@ -174,7 +168,6 @@ tested it in Swagger (created a test hotel and airline, deactivated
 and reactivated them, checked search, audit log and 403 for normal
 users) and opened the PR.
 ================================================
-================================================
 Date: 2026-11-18
 Student: Youssef Samy
 Tool: Claude
@@ -192,7 +185,6 @@ PATCH :id/read and PATCH read-all, and filled the notify TODOs left by
 Members 1-4 (booking confirmed/cancelled, flight cancelled, schedule
 change, account suspend/reactivate, provider deactivation, reports).
 I checked it built, started the API and called every endpoint.
-================================================
 ================================================
 Date: 2026-11-18
 Student: Youssef Samy
@@ -445,7 +437,6 @@ with FavouriteButton. It was tested in a browser against the local
 backend (login, wrong password, session renew, role pages, save/unsave,
 remove, phone menu, logout). I reviewed the PR before merging.
 ================================================
-================================================
 Date: 2026-12-08
 Student: Judy Elrayess (Member 1)
 Tool: Claude
@@ -470,7 +461,7 @@ password shown once, moderator creation, deactivate/reactivate a
 provider, report moderation, a normal user blocked from /admin, phone
 width). I ran it on my laptop, checked each page and opened the PR.
 ================================================
-=========================================Date: 2026-12-08
+Date: 2026-12-08
 Student: Obay Habbash (Member 4)
 Tool: Claude
 Related Requirement: Milestone 2 frontend: hotels (search, hotel page,
@@ -501,7 +492,36 @@ and expiry, cancel with refund, bookable dates, blocks, calendar,
 cancelling for a guest, backend error messages, phone width with no
 sideways scrolling). lint, typecheck and build pass. I ran it on my
 laptop, checked each page and opened the PR.
-=======
+================================================
+Date: 2026-12-08
+Student: Malak Ehab (Member 2)
+Tool: Claude
+Related Requirement: Milestone 2 flights frontend: flight search, results,
+filters and sorting, round trip, flight details (FLT-11, FLT-12, FLT-15,
+FLT-17) and the airline moderator pages: dashboard, new flight, manage
+flight (schedule, cabins, cancel, passenger CSV), airline profile and
+logo, baggage and refund policies (FLT-01, FLT-03 to FLT-08)
+
+Prompt:
+I'm Member 2. Walk me through my Milestone 2 part step by step, so I can
+build each page myself and understand it. / Make the moderator account
+and do the rest.
+
+How the output was used:
+Claude planned my pages from the backend endpoints I built in Milestone 1
+and Renad's base, on feature/FLT-11-flights-frontend. I built the first
+pages step by step with it: the shared types in lib/flights.ts, the
+search form, /flights (Static + ISR) and /flights/search (Dynamic SSR,
+filters, sorting, pagination and the 3-step round trip in the URL).
+Claude then wrote the remaining pages into my project: /flights/[id]
+(Dynamic SSR, cabins, baggage and refund rules), and the /airline pages
+(dashboard with status tabs, new flight with cabins in local airport
+time, manage flight, profile with logo upload, policies with the same
+checks as the backend). Later Claude added the shared pickers, the
+public airline page and the admin New airline form. I tested all pages
+in the browser against the local backend as a guest, a traveller and an
+airline moderator, and reviewed the code before opening the PRs.
+================================================
 Date: 2026-12-08
 Student: Nadeen Yasser (Member 3)
 Tool: Claude
@@ -531,7 +551,6 @@ trip with an infant, validation, totals with extra bags, payment
 confirmation, seat choice, 100% refund tier, moderator view, a user
 blocked from the airline page, phone width) before opening the PR.
 ================================================
-================================================
 Date: 2026-12-09
 Student: Omar Ahmed Abdelkareem (Member 5)
 Tool: Claude
@@ -553,8 +572,6 @@ an attached itinerary. Pages are refreshed with revalidatePath /
 revalidateTag after every change. Everything was tested in a browser
 against a local backend. I ran it on my laptop, checked each page and
 opened the PR.
-================================================
-
 ================================================
 Date: 2026-12-09
 Student: Youssef Samy (Member 6)
@@ -613,4 +630,34 @@ generateMetadata, clone that sends a guest to login first, PDF,
 favourite and report buttons). The account pages are Dynamic SSR; every
 change calls refreshItineraryPages (revalidatePath) so the public page
 updates at once. lint, typecheck and build pass.
+================================================
+Date: 2026-12-10
+Student: Renad Raafat (Team leader)
+Tool: Claude
+Related Requirement: Milestone 2 final check (every page, every role,
+optional bonuses), checkout page and Change flight (FLT-27 bonus),
+merge conflicts, README
+
+Prompt:
+Do the checkout page and change flight as the team leader. / Where is
+the conflict? / Now the whole team finished everything: check each
+element and also check the bonuses, and if something is not done, do it.
+
+How the output was used:
+Claude built /checkout/flight/[id] (Nadeen's "Continue to payment") and
+the Change flight dialog, then helped me resolve the conflicts between
+Youssef S.'s and Youssef K.'s PRs. For the final check it built develop
+(lint, typecheck, build), seeded a local database through the API and
+opened every page as a guest, a traveller, an airline moderator, a hotel
+moderator and an admin, on a laptop and a phone width: no page errors,
+no console errors, no sideways scrolling, every wrong role sent to 403
+or login. It ran the cross-member flows end to end (flight search ->
+hold -> passengers -> checkout; hotel -> rooms -> hold -> policies ->
+payment; a signed test webhook confirming the bookings; e-ticket PDF,
+seats, change flight, cancel with refund preview, refunds and
+notifications with the bell; itinerary create -> days, activities,
+budget, transport -> public -> search -> clone -> PDF). All optional
+bonuses were already built. It removed the last unused placeholder file,
+cleaned up this log and added the frontend run steps, the rendering
+table and the bonus pages to the README. I reviewed and merged the PR.
 ================================================
