@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HoldRoomsButton, HoldTimer } from '@/components/hotels/HoldRoomsButton';
-import { PaymentStepPlaceholder, PoliciesStepPlaceholder } from '@/components/hotels/Placeholders';
 import { PolicyView } from '@/components/hotels/PolicyView';
 import { StaySummary } from '@/components/hotels/StaySummary';
+import { PaymentStep, PoliciesStep } from '@/components/payments';
 import { ButtonLink } from '@/components/ui/Button';
 import { Card, PageHeader } from '@/components/ui/Card';
 import { Alert, EmptyState, ErrorState } from '@/components/ui/States';
@@ -183,13 +183,9 @@ async function HeldBooking({ id }: { id: string }) {
       <div className="space-y-6">
         <Card>{summary}</Card>
 
-        {/* PLACEHOLDER: replace with Youssef Samy's <PoliciesStep type="hotel" bookingId={booking.id} /> */}
-        <PoliciesStepPlaceholder type="hotel" bookingId={booking.id}>
-          <PolicyView checkInTime={booking.checkInTime} checkOutTime={booking.checkOutTime} tiers={booking.cancellationTiers} />
-        </PoliciesStepPlaceholder>
+        <PoliciesStep type="hotel" bookingId={booking.id} />
 
-        {/* PLACEHOLDER: replace with Youssef Samy's <PaymentStep type="hotel" bookingId={booking.id} /> */}
-        <PaymentStepPlaceholder type="hotel" bookingId={booking.id} amount={booking.totalAmount} holdExpiresAt={booking.holdExpiresAt ?? ''} />
+        <PaymentStep type="hotel" bookingId={booking.id} amount={booking.totalAmount} holdExpiresAt={booking.holdExpiresAt ?? ''} />
       </div>
     </>
   );
