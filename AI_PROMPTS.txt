@@ -494,6 +494,35 @@ sideways scrolling). lint, typecheck and build pass. I ran it on my
 laptop, checked each page and opened the PR.
 ================================================
 Date: 2026-12-08
+Student: Malak Ehab (Member 2)
+Tool: Claude
+Related Requirement: Milestone 2 flights frontend: flight search, results,
+filters and sorting, round trip, flight details (FLT-11, FLT-12, FLT-15,
+FLT-17) and the airline moderator pages: dashboard, new flight, manage
+flight (schedule, cabins, cancel, passenger CSV), airline profile and
+logo, baggage and refund policies (FLT-01, FLT-03 to FLT-08)
+
+Prompt:
+I'm Member 2. Walk me through my Milestone 2 part step by step, so I can
+build each page myself and understand it. / Make the moderator account
+and do the rest.
+
+How the output was used:
+Claude planned my pages from the backend endpoints I built in Milestone 1
+and Renad's base, on feature/FLT-11-flights-frontend. I built the first
+pages step by step with it: the shared types in lib/flights.ts, the
+search form, /flights (Static + ISR) and /flights/search (Dynamic SSR,
+filters, sorting, pagination and the 3-step round trip in the URL).
+Claude then wrote the remaining pages into my project: /flights/[id]
+(Dynamic SSR, cabins, baggage and refund rules), and the /airline pages
+(dashboard with status tabs, new flight with cabins in local airport
+time, manage flight, profile with logo upload, policies with the same
+checks as the backend). Later Claude added the shared pickers, the
+public airline page and the admin New airline form. I tested all pages
+in the browser against the local backend as a guest, a traveller and an
+airline moderator, and reviewed the code before opening the PRs.
+================================================
+Date: 2026-12-08
 Student: Nadeen Yasser (Member 3)
 Tool: Claude
 Related Requirement: Milestone 2 frontend for flight bookings: booking
