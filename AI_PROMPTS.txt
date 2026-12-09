@@ -88,7 +88,7 @@ requests (seat holds, cancellation, e-ticket, moderator views) and
 re-ran the concurrency test against Atlas (PASS).
 ================================================
 Date: 2026-11-17
-Student: Hamza
+Student: Obay Habbash (Member 4)
 Tool: Claude
 Related Requirement: HTL-01 to HTL-23, GEN-08 (hotel photos), PAY-04
 
