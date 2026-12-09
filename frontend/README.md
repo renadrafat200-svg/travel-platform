@@ -35,14 +35,25 @@ Before opening a PR: `npm run lint && npm run typecheck && npm run build`.
 
 ## Rendering (PDF section 9)
 
-| Page | Rendering |
-|---|---|
-| `/` home | Static + ISR (5 min), public data only |
-| `/terms`, `/privacy` | Static |
-| `/account/*`, `/airline/*`, `/hotel/*`, `/admin/*` | Dynamic SSR (layouts check the role) |
-| `/account/favourites` | Dynamic SSR, remove button is a Client Component |
-| `/hotels` | Static + ISR (1 h), search form is a Client Component |
-| `/hotels/search`, `/hotels/[id]` | Dynamic SSR (depend on the search and dates); room picker is a Client Component |
-| `/hotels/book` | Dynamic SSR, travellers only; hold and countdown are Client Components |
+Every choice below can be checked in the `npm run build` output (○ static, ● ISR with `generateStaticParams`, ƒ dynamic).
+
+| Page | Rendering | Why |
+|---|---|---|
+| `/` home | Static + ISR (5 min) | Same for everyone, public data only (latest posts and public itineraries) |
+| `/terms`, `/privacy`, `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email` | Static; forms are Client Components | Nothing to fetch on the server |
+| `/flights`, `/hotels` (search forms) | Static + ISR (1 h) | Only the reference data (airports, cities) changes, rarely |
+| `/flights/search`, `/flights/[id]` | Dynamic SSR | Seats and prices change all the time and depend on the query |
+| `/airlines/[id]` | ISR (5 min) | Public airline profile, the same for everyone, changes rarely |
+| `/hotels/search`, `/hotels/[id]`, `/hotels/[id]/reviews` | Dynamic SSR; room picker is a Client Component | Free rooms depend on the dates; ratings change with every review |
+| `/flights/book`, `/flights/book/[id]`, `/hotels/book`, `/checkout/flight/[id]` | Dynamic SSR + Client Components (hold timer, passenger form, policies, Stripe card form) | Private, live 10-minute holds |
+| `/checkout/result` | Dynamic SSR, refreshes itself while Stripe is processing | Private, waits for the webhook |
+| `/blog`, `/blog/tags/[tag]` | Dynamic SSR | Search and tag filters change with every request |
+| `/blog/[id]`, `/authors/[id]` | ISR (5 min) + `revalidatePath` / `revalidateTag` after every change; likes and comments are Client Components | Same for every reader, good for SEO, never stale after an edit |
+| `/itineraries` | Dynamic SSR | Search with filters |
+| `/itineraries/[id]` | ISR (5 min) + `revalidatePath` when it is made public/private, edited or deleted; clone, PDF, report and favourite are Client Components | Same for every reader, good for SEO |
+| `/account/*` (bookings, itineraries and editor, posts and editor, reviews, refunds, notifications, favourites, profile) | Dynamic SSR + Client Components for forms and buttons | Private to the logged-in user |
+| `/airline/*`, `/hotel/*`, `/admin/*` | Dynamic SSR (role checked in the layout) | Live dashboards for one role |
+
+Every public page sets its title and description (`metadata` or `generateMetadata`).
 
 Never store tokens in localStorage; login is the backend's httpOnly cookies only.

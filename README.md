@@ -13,6 +13,23 @@ Software Project I (Winter 2026), GIU. Backend: NestJS + MongoDB Atlas. Frontend
    - API health check: http://localhost:3000/api/health (should say `"database": "connected"`)
    - Swagger docs: http://localhost:3000/api/docs
 
+## Run the frontend (Milestone 2)
+
+1. Start the backend first (above).
+2. `cd frontend`
+3. Create `frontend/.env.local` from `frontend/.env.example`:
+   - `BACKEND_URL=http://localhost:3000`
+   - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...` (the publishable key only; the secret key stays in `backend/.env`)
+4. `npm ci` (not `npm install`), then `npm run dev`
+5. Open http://localhost:3001
+
+To pay with a test card locally, also run `stripe listen --forward-to localhost:3000/api/payments/webhook`
+and put the `whsec_...` it prints in `backend/.env` as `STRIPE_WEBHOOK_SECRET`. Test card: 4242 4242 4242 4242,
+any future date, any CVC (4000 0000 0000 0002 shows a decline).
+
+Before a PR: `npm run lint && npm run typecheck && npm run build` in `frontend`.
+The rendering strategy of every page and the reason for it are in `frontend/README.md`.
+
 ## Environment variables (`backend/.env`)
 
 Copy `.env.example` from the repo root. Real values are shared privately inside the team; never commit them.
@@ -118,14 +135,21 @@ backend/src/
 | 7 | Itineraries, budgets, exchange rates | `/api/itineraries`, `/api/activities`, `/api/budgets`, `/api/exchange-rates` |
 | Leader | Integration, fixes, optional bonuses | see "Optional bonuses" below |
 
+Milestone 2 (frontend): each member built the pages of their own backend module (Member 1 accounts and admin,
+2 flight search and the airline area, 3 flight booking, 4 hotels and the hotel area, 5 reviews and blog,
+6 policies, payment, refunds and notifications, 7 itineraries); the leader built the shared base (API helpers,
+login handling, layout, UI kit, home page, favourites), the flight checkout page and the final integration.
+
 ## Optional bonuses (implemented)
 
-- Email verification and forgotten password by email (ACC-02, ACC-07): `/api/auth/verify-email`, `/api/auth/forgot-password`, `/api/auth/reset-password`; notifications are also emailed
-- Change flight and seat selection (FLT-27, FLT-28): `/api/flight-bookings/:id/change-flight`, `/api/flight-bookings/:id/seats`, `/api/flight-bookings/:id/seat`
-- Hotel replies to reviews (HTL-26): `/api/reviews/:id/reply`
-- Attach confirmed bookings to an itinerary and export it as PDF (ITN-27, ITN-28): `/api/itineraries/:id/bookings`, `/api/itineraries/:id/pdf`
-- Attach a public itinerary to a blog post (BLG-13): `/api/posts/:id/itinerary`
-- Admin analytics `/api/admin/analytics` and favourites `/api/favourites`
+Each bonus has a backend endpoint and a frontend page:
+
+- Email verification and forgotten password by email (ACC-02, ACC-07): `/api/auth/verify-email`, `/api/auth/forgot-password`, `/api/auth/reset-password`; notifications are also emailed. Pages: `/verify-email`, `/forgot-password`, `/reset-password`
+- Change flight and seat selection (FLT-27, FLT-28): `/api/flight-bookings/:id/change-flight`, `/api/flight-bookings/:id/seats`, `/api/flight-bookings/:id/seat`. Pages: "Change flight" on `/account/flights/[id]`, `/account/flights/[id]/seats`
+- Hotel replies to reviews (HTL-26): `/api/reviews/:id/reply`. Page: `/hotel/reviews`
+- Attach confirmed bookings to an itinerary and export it as PDF (ITN-27, ITN-28): `/api/itineraries/:id/bookings`, `/api/itineraries/:id/pdf`. Page: `/account/itineraries/[id]` ("My bookings on this trip", "Download PDF"), PDF also on `/itineraries/[id]`
+- Attach a public itinerary to a blog post (BLG-13): `/api/posts/:id/itinerary`. Page: the post editor in `/account/posts`, shown on `/blog/[id]`
+- Admin analytics `/api/admin/analytics` and favourites `/api/favourites`. Pages: `/admin`, `/account/favourites` and the Save button on hotels, public itineraries and posts
 
 ## Evaluating in Swagger
 
