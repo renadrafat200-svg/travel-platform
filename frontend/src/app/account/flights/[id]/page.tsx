@@ -1,3 +1,4 @@
+import { ChangeFlight } from '@/components/flight-bookings/ChangeFlight';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -139,7 +140,15 @@ export default async function FlightBookingPage({ params }: Props) {
                   {details[i]?.airline.name ? `${details[i]?.airline.name} ` : ''}
                   {f.flightNumber} · {routeLabel(f.route)}
                 </p>
-                <span className="text-sm text-ink-500">{CABIN_LABELS[f.cabinClass]}</span>
+                <span className="flex items-center gap-3 text-sm text-ink-500">
+                  {CABIN_LABELS[f.cabinClass]}
+                  {/* FLT-27 bonus: only a paid booking, before this flight leaves */}
+                  {booking.status === 'confirmed' &&
+                    details[i]?.status !== 'cancelled' &&
+                    new Date(f.departureUtc).getTime() > Date.now() && (
+                      <ChangeFlight bookingId={booking.id} flight={f} counts={booking.passengerCounts} />
+                    )}
+                </span>
               </div>
               {details[i] ? (
                 <>

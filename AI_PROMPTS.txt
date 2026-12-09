@@ -554,6 +554,7 @@ revalidateTag after every change. Everything was tested in a browser
 against a local backend. I ran it on my laptop, checked each page and
 opened the PR.
 ================================================
+
 ================================================
 Date: 2026-12-09
 Student: Youssef Samy (Member 6)
@@ -584,4 +585,32 @@ unread filter and the bell in NotificationBellSlot (30 s refresh,
 latest 5, mark all as read, phone layout). lint, typecheck and build
 pass. I tested the payment flow with the Stripe test cards on my laptop
 before opening the PR.
+================================================
+Date: 2026-12-09
+Student: Youssef Khaled (Member 7)
+Tool: Claude
+Related Requirement: Milestone 2 frontend: itineraries, budgets and
+sharing (ITN-01..21, ITN-25, ITN-26, bonuses ITN-27 attached bookings
+and ITN-28 PDF)
+
+Prompt:
+I am Youssef K. (Member 7). Here are Renad's Milestone 2 instructions
+for my part (itineraries, budgets, sharing). Build it.
+
+How the output was used:
+Claude built my pages on the shared base and the other members' pieces:
+/account/itineraries (my list), /account/itineraries/new (title,
+several countries with CountryPicker chips, start date),
+/account/itineraries/[id] (days, city groups with subtotals, budget
+summary in a currency I pick with the rates date, public/private
+switch, delete with a confirm dialog, "cloned from", hotels for a city
+group with HotelCard, flights with FlightCard and bookingHref, attached
+bookings and PDF), the editor /account/itineraries/[id]/edit (days with
+up/down reorder, activities with images, budget entries, transport
+between cities, activity ideas from AttractionPicker/AttractionsList),
+/itineraries (public search) and /itineraries/[id] (ISR with
+generateMetadata, clone that sends a guest to login first, PDF,
+favourite and report buttons). The account pages are Dynamic SSR; every
+change calls refreshItineraryPages (revalidatePath) so the public page
+updates at once. lint, typecheck and build pass.
 ================================================
