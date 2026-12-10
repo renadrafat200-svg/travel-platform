@@ -83,6 +83,11 @@ class EnvironmentVariables {
   @IsString()
   MAIL_FROM?: string;
 
+  /** Send emails over HTTPS through Brevo (for hosts that block SMTP ports, e.g. Railway's free plan) */
+  @IsOptional()
+  @IsString()
+  BREVO_API_KEY?: string;
+
   /** Public address of this backend, used in email links (default http://localhost:PORT) */
   @IsOptional()
   @IsString()
