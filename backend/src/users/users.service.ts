@@ -1,9 +1,11 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import * as bcrypt from 'bcryptjs';
 import { Connection, Model, Types } from 'mongoose';
 import { BCRYPT_ROUNDS } from '../config/auth.constants';
 import { AccountStatus, ProviderType, Role } from '../common/enums/role.enum';
+import { MailService } from '../mail/mail.service';
 import { ReferenceDataService } from '../reference-data/reference-data.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { User, UserDocument } from './schemas/user.schema';
@@ -33,7 +35,30 @@ export class UsersService {
     @InjectConnection() private readonly connection: Connection,
     private readonly sessions: SessionsService,
     private readonly reference: ReferenceDataService,
+    private readonly config: ConfigService,
+    private readonly mail: MailService,
   ) {}
+
+  /**
+   * ACC-02 (optional): booking is blocked until the email address is confirmed.
+   * On by default whenever emails can be sent (SMTP or Brevo configured); set
+   * REQUIRE_EMAIL_VERIFICATION=false (e.g. on a host that cannot send email) to turn it off.
+   */
+  get emailVerificationRequired(): boolean {
+    const flag = this.config.get<string>('REQUIRE_EMAIL_VERIFICATION');
+    if (flag !== undefined && flag !== '') return flag === 'true';
+    return this.mail.isConfigured;
+  }
+
+  async assertCanBook(userId: string): Promise<void> {
+    if (!this.emailVerificationRequired) return;
+    const user = await this.userModel.findById(userId, { emailVerified: 1, role: 1 }).lean().exec();
+    if (user && user.role === Role.USER && !user.emailVerified) {
+      throw new ForbiddenException(
+        'Please confirm your email address before booking. Open the link we emailed you, or send a new one from your profile page.',
+      );
+    }
+  }
 
   findById(id: string | Types.ObjectId): Promise<UserDocument | null> {
     if (!Types.ObjectId.isValid(id)) return Promise.resolve(null);

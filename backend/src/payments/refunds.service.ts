@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { Model, QueryFilter, Types } from 'mongoose';
@@ -7,6 +7,7 @@ import { PaginationQueryDto, paginate } from '../common/dto/pagination-query.dto
 import { AuthUser } from '../common/interfaces/auth-user.interface';
 import { assertOwnerOrAdmin } from '../common/utils/ownership';
 import { PLATFORM_CURRENCY } from '../config/platform.constants';
+import { FlightBookingChangesService } from '../flight-bookings/flight-booking-changes.service';
 import { FlightBookingsService } from '../flight-bookings/flight-bookings.service';
 import {
   BookingStatus,
@@ -25,6 +26,8 @@ import { Payment, PaymentDocument, PaymentStatus } from './schemas/payment.schem
 import { BookingType } from './schemas/policy-acceptance.schema';
 import { Refund, RefundDocument, RefundRecordStatus } from './schemas/refund.schema';
 import { StripeService, toCents } from './stripe.service';
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
 
 interface RefundableBooking {
   _id: Types.ObjectId;
@@ -45,7 +48,7 @@ interface RefundableBooking {
  * moves the booking to refunded / failed. Stripe's refund webhooks finish refunds that start pending.
  */
 @Injectable()
-export class RefundsService {
+export class RefundsService implements OnModuleInit {
   private readonly logger = new Logger(RefundsService.name);
 
   constructor(
@@ -57,7 +60,13 @@ export class RefundsService {
     private readonly flightBookings: FlightBookingsService,
     private readonly hotelBookings: HotelBookingsService,
     private readonly notifications: NotificationsService,
+    private readonly flightChanges: FlightBookingChangesService,
   ) {}
+
+  /** FLT-27 (optional): a change to a cheaper flight refunds the fare difference right away */
+  onModuleInit() {
+    this.flightChanges.onFareRefundDue((bookingId) => this.refundFareDifferences(bookingId));
+  }
 
   // =====================================================================================
   // Refunding cancelled bookings
@@ -84,7 +93,114 @@ export class RefundsService {
     const reason = booking.cancelledBy === 'user' || booking.cancelledBy === 'admin'
       ? 'user_cancellation'
       : 'provider_cancellation';
-    return this.issue(payment, Math.min(amount, payment.amount), reason, booking.reference);
+    const extra = type === BookingType.FLIGHT ? await this.changeRefundSources(booking._id, payment) : null;
+    if (!extra) return this.issue(payment, Math.min(amount, payment.amount), reason, booking.reference);
+
+    // FLT-27 (optional): the booking was changed with fare differences. The refund comes first from the
+    // original payment (minus fare differences already refunded from it), then from the payments that
+    // paid higher fares, so the total refunded never exceeds what was paid.
+    let remaining = round2(amount);
+    let first: RefundDocument | null = null;
+    for (const [p, available] of extra) {
+      if (remaining <= 0) break;
+      const part = round2(Math.min(remaining, available));
+      if (part <= 0) continue;
+      const refund = await this.issue(p, part, reason, booking.reference);
+      first ??= refund;
+      remaining = round2(remaining - part);
+    }
+    return first;
+  }
+
+  /**
+   * FLT-27: where the money of a changed flight booking came from. Null when the booking had no
+   * fare differences (then the refund works exactly as before: one refund of the original payment).
+   */
+  private async changeRefundSources(bookingId: Types.ObjectId, original: PaymentDocument) {
+    const b = await this.flightBookingModel.findById(bookingId, { changes: 1 }).lean().exec();
+    const changes = (b?.changes ?? []).filter((c) => c.fareDifference);
+    if (changes.length === 0) return null;
+    const refundedFromOriginal = changes
+      .filter((c) => (c.fareDifference ?? 0) < 0 && c.refundStatus !== 'failed')
+      .reduce((sum, c) => sum - (c.fareDifference ?? 0), 0);
+    const changePayments = await this.paymentModel
+      .find({ bookingType: BookingType.FLIGHT, booking: bookingId, purpose: 'change', status: PaymentStatus.SUCCEEDED })
+      .sort({ createdAt: 1 })
+      .exec();
+    return [
+      [original, round2(original.amount - refundedFromOriginal)] as const,
+      ...changePayments.map((p) => [p, p.amount] as const),
+    ];
+  }
+
+  // =====================================================================================
+  // FLT-27 (optional): refunds of a lower fare after a flight change
+  // =====================================================================================
+
+  /** Refunds every fare difference of this booking still waiting ("pending"). Safe to call twice. */
+  async refundFareDifferences(bookingId: string | Types.ObjectId): Promise<number> {
+    if (!this.stripeService.isConfigured) return 0;
+    const booking = await this.flightBookingModel.findById(bookingId).exec();
+    if (!booking?.paymentReference) return 0;
+    let count = 0;
+    for (const [i, change] of (booking.changes ?? []).entries()) {
+      const amount = -(change.fareDifference ?? 0);
+      if (change.refundStatus !== 'pending' || amount <= 0) continue;
+      const firstTime = !change.refundReference;
+      try {
+        const r = await this.stripeService.stripe.refunds.create(
+          {
+            payment_intent: booking.paymentReference,
+            amount: toCents(amount),
+            metadata: { kind: 'fare-difference', bookingId: booking._id.toString(), changeIndex: String(i) },
+          },
+          { idempotencyKey: `fare-diff-${booking._id.toString()}-${i}` },
+        );
+        await this.setFareRefundStatus(booking._id, i, this.statusOf(r), r.id);
+        if (firstTime) {
+          await this.notifications.notify(
+            booking.user,
+            NotificationType.REFUND_ISSUED,
+            'Fare difference refunded',
+            `Your flight change on booking ${booking.reference} made the fare ${amount} ${booking.currency} cheaper. ` +
+              'That amount was refunded to your card.',
+            { bookingType: 'flight', bookingId: booking._id.toString(), reference: booking.reference },
+          );
+        }
+        count++;
+      } catch (err) {
+        this.logger.error(`Fare difference refund for booking ${booking.reference} failed`, err as Error);
+        // A refusal by Stripe is final; a network problem is retried by the job
+        if ((err as { type?: string }).type === 'StripeInvalidRequestError') {
+          await this.setFareRefundStatus(booking._id, i, RefundRecordStatus.FAILED);
+        }
+      }
+    }
+    return count;
+  }
+
+  /** Safety net for fare differences that could not be refunded right away */
+  @Cron(CronExpression.EVERY_30_SECONDS)
+  async refundPendingFareDifferences(): Promise<number> {
+    if (!this.stripeService.isConfigured) return 0;
+    const due = await this.flightBookingModel
+      .find({ changes: { $elemMatch: { refundStatus: 'pending', fareDifference: { $lt: 0 } } } }, { _id: 1 })
+      .limit(50)
+      .lean()
+      .exec();
+    let count = 0;
+    for (const { _id } of due) count += await this.refundFareDifferences(_id);
+    return count;
+  }
+
+  private async setFareRefundStatus(bookingId: Types.ObjectId, index: number, status: RefundRecordStatus, reference?: string) {
+    const value = status === RefundRecordStatus.REFUNDED ? 'refunded' : status === RefundRecordStatus.FAILED ? 'failed' : 'pending';
+    await this.flightBookingModel
+      .updateOne(
+        { _id: bookingId },
+        { $set: { [`changes.${index}.refundStatus`]: value, ...(reference && { [`changes.${index}.refundReference`]: reference }) } },
+      )
+      .exec();
   }
 
   /** PAY-01: paid after the hold expired (or paid twice): the whole payment goes back */
@@ -243,6 +359,14 @@ export class RefundsService {
         refund.stripeRefundId = stripeRefund.id;
         await refund.save();
       }
+    }
+    if (!refund && stripeRefund.metadata?.kind === 'fare-difference') {
+      // FLT-27: a fare difference refund (kept on the booking's change, not as a Refund record)
+      const { bookingId, changeIndex } = stripeRefund.metadata;
+      if (bookingId && Types.ObjectId.isValid(bookingId) && changeIndex !== undefined) {
+        await this.setFareRefundStatus(new Types.ObjectId(bookingId), Number(changeIndex), this.statusOf(stripeRefund), stripeRefund.id);
+      }
+      return;
     }
     if (!refund) return; // a refund made outside the platform (e.g. in the Stripe dashboard)
     await this.applyStatus(refund, this.statusOf(stripeRefund));

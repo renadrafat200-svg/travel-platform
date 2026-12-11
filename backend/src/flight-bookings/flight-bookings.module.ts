@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AirlinesModule } from '../airlines/airlines.module';
 import { FlightsModule } from '../flights/flights.module';
+import { UsersModule } from '../users/users.module';
 import { FlightBookingsController, FlightPassengersController } from './flight-bookings.controller';
 import { FlightBookingChangesService } from './flight-booking-changes.service';
 import { FlightBookingsService } from './flight-bookings.service';
@@ -23,9 +24,10 @@ import { SeatInventoryService } from './seat-inventory.service';
         ]),
         FlightsModule, // gives the Flight model and FlightsService
         AirlinesModule,
+        UsersModule, // ACC-02: confirmed email before booking
     ],
     controllers: [FlightBookingsController, FlightPassengersController],
     providers: [FlightBookingsService, FlightBookingChangesService, SeatInventoryService, HoldExpiryJob],
-    exports: [FlightBookingsService, MongooseModule],
+    exports: [FlightBookingsService, FlightBookingChangesService, MongooseModule],
 })
 export class FlightBookingsModule { }

@@ -215,6 +215,16 @@ export default async function FlightBookingPage({ params }: Props) {
                   <li key={i}>
                     {formatDate(c.changedAt)}: {c.from.flightNumber} ({formatDateTime(c.from.departureUtc)}) → {c.to.flightNumber} (
                     {formatDateTime(c.to.departureUtc)})
+                    {!!c.fareDifference && c.fareDifference > 0 && (
+                      <span className="text-ink-500"> · you paid <Money amount={c.fareDifference} /> more</span>
+                    )}
+                    {!!c.fareDifference && c.fareDifference < 0 && (
+                      <span className="text-ink-500">
+                        {' '}
+                        · <Money amount={-c.fareDifference} /> refunded
+                        {c.refundStatus === 'pending' ? ' (in progress)' : c.refundStatus === 'failed' ? ' (failed, contact support)' : ''}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

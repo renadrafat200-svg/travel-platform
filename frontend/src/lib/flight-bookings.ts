@@ -65,7 +65,12 @@ export interface FlightBooking {
     changedAt: string;
     from: { flightNumber: string; departureUtc: string };
     to: { flightNumber: string; departureUtc: string };
+    /** FLT-27: > 0 paid, < 0 refunded */
+    fareDifference?: number;
+    refundStatus?: 'pending' | 'refunded' | 'failed';
   }[];
+  /** FLT-27: a change to a pricier flight waiting for payment */
+  pendingChange?: { legIndex: number; newFlightId: string; difference: number; expiresAt: string } | null;
   createdAt: string;
 }
 

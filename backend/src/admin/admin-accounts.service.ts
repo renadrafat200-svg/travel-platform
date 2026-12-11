@@ -8,6 +8,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { randomBytes } from 'crypto';
 import { Model, QueryFilter, Types } from 'mongoose';
 import { AuditService } from '../audit/audit.service';
+import { MailService } from '../mail/mail.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { NotificationType } from '../notifications/schemas/notification.schema';
 import { paginate } from '../common/dto/pagination-query.dto';
@@ -29,6 +30,7 @@ export class AdminAccountsService {
     private readonly airlines: AirlinesService,
     private readonly hotels: HotelsService,
     private readonly notifications: NotificationsService,
+    private readonly mail: MailService,
   ) {}
 
   /** ACC-13: create a moderator assigned to exactly one airline or hotel */
@@ -65,6 +67,17 @@ export class AdminAccountsService {
       targetType: 'user',
       targetId: moderator._id,
       details: { role, providerType: dto.providerType, providerId: dto.providerId },
+    });
+    // GEN-01-B (optional): moderator invitation by email (never contains the password)
+    void this.mail.send({
+      to: moderator.email,
+      subject: 'You are invited as a moderator on Travel Platform',
+      text:
+        `Hello ${moderator.firstName},\n\n` +
+        `An administrator created a ${dto.providerType} moderator account for you on Travel Platform, ` +
+        `so you can manage your ${dto.providerType}'s profile, ${dto.providerType === ProviderType.AIRLINE ? 'flights and bookings' : 'rooms and reservations'}.\n\n` +
+        `Log in here with this email address: ${this.mail.frontendUrl}/login\n\n` +
+        'Your administrator will give you your temporary password. You will choose your own password the first time you log in.',
     });
     return this.users.toProfile(moderator);
   }
