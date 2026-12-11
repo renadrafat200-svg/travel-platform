@@ -45,7 +45,7 @@ export default async function ItinerariesPage({ searchParams }: { searchParams: 
   try {
     data = await apiServer<Paginated<PublicItinerarySummary>>('/itineraries/public/search', {
       auth: false,
-      query: { keyword, country, city, minDays, maxDays, page, limit: 12 },
+      query: { keyword, country, city, minDays, maxDays, page, limit: 10 },
     });
   } catch (err) {
     error = messageOf(err);

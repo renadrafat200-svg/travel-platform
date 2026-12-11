@@ -20,7 +20,7 @@ export default async function TagPage({ params, searchParams }: Props) {
   const page = Math.max(1, Number(sp.page) || 1);
   const data = await apiServer<{ tag: string; items: PostListItem[]; page: number; totalPages: number; total: number }>(
     `/tags/${encodeURIComponent(tag)}/posts`,
-    { query: { page, limit: 12 }, auth: false },
+    { query: { page, limit: 10 }, auth: false },
   );
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">

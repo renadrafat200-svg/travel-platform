@@ -24,7 +24,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SP }) {
   const q = sp.q?.trim() || undefined;
   const tag = sp.tag?.trim().replace(/^#+/, '') || undefined;
   const page = Math.max(1, Number(sp.page) || 1);
-  const data = await apiServer<Paginated<PostListItem>>('/posts', { query: { q, tag, page, limit: 12 }, auth: false });
+  const data = await apiServer<Paginated<PostListItem>>('/posts', { query: { q, tag, page, limit: 10 }, auth: false });
 
   return (
     <>

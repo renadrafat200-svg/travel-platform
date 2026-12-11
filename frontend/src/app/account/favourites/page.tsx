@@ -20,7 +20,7 @@ export default async function FavouritesPage({ searchParams }: { searchParams: P
   const sp = await searchParams;
   const type = TYPES.includes(sp.type as FavouriteType) ? (sp.type as FavouriteType) : undefined;
   const page = Math.max(1, Number(sp.page) || 1);
-  const data = await apiServer<Paginated<Favourite>>('/favourites', { query: { type, page, limit: 12 } });
+  const data = await apiServer<Paginated<Favourite>>('/favourites', { query: { type, page, limit: 10 } });
 
   const tab = (t?: FavouriteType) => (
     <Link

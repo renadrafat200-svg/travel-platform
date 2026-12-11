@@ -21,7 +21,7 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Se
     from: one(sp.from),
     to: one(sp.to),
     page: Number(one(sp.page)) || 1,
-    limit: 25,
+    limit: 10,
   };
   let data: Paginated<AuditLog>;
   try {
