@@ -6,6 +6,7 @@ import { refreshBlogPages } from '@/app/blog/actions';
 import { ReportButton } from '@/components/reports/ReportButton';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Field';
+import { ClientPager, PAGE_SIZE, usePaged } from '@/components/ui/ClientPager';
 import { ConfirmDialog } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { apiClient } from '@/lib/api/client';
@@ -23,6 +24,8 @@ export function Comments({ postId, authorId, initial }: { postId: string; author
   const pathname = usePathname();
   const toast = useToast();
   const [comments, setComments] = useState(initial);
+  // GEN-05: 10 comments per page (oldest first, BLG-05)
+  const { page, setPage, totalPages, pageItems } = usePaged(comments);
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
@@ -36,6 +39,7 @@ export function Comments({ postId, authorId, initial }: { postId: string; author
     try {
       const c = await apiClient<Comment>(`/posts/${postId}/comments`, { method: 'POST', json: { body: body.trim() } });
       setComments((list) => [...list, c]);
+      setPage(Math.floor(comments.length / PAGE_SIZE) + 1); // show the page with my new comment
       setBody('');
       void refreshBlogPages(postId, authorId);
     } catch (err) {
@@ -105,7 +109,7 @@ export function Comments({ postId, authorId, initial }: { postId: string; author
       )}
 
       <ul className="mt-6 space-y-4">
-        {comments.map((c) => {
+        {pageItems.map((c) => {
           const mine = user?.id === c.author.id;
           return (
             <li key={c.id} className="rounded-xl border border-ink-100 bg-white p-4">
@@ -157,6 +161,7 @@ export function Comments({ postId, authorId, initial }: { postId: string; author
           );
         })}
       </ul>
+      <ClientPager page={page} totalPages={totalPages} onChange={setPage} />
 
       <ConfirmDialog
         open={deleting !== null}

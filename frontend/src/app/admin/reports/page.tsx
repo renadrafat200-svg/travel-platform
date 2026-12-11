@@ -34,7 +34,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
   const status = one(sp.status) ?? (sp.status === '' ? undefined : 'open');
   const targetType = one(sp.targetType);
   const page = Number(one(sp.page)) || 1;
-  const data = await apiServer<Paginated<AdminReport>>('/admin/reports', { query: { status, targetType, page, limit: 20 } });
+  const data = await apiServer<Paginated<AdminReport>>('/admin/reports', { query: { status, targetType, page, limit: 10 } });
 
   return (
     <>

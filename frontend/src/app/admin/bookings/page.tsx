@@ -29,7 +29,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
     userId: one(sp.userId),
     providerId: one(sp.providerId),
     page: Number(one(sp.page)) || 1,
-    limit: 20,
+    limit: 10,
   };
   let data: Paginated<AdminFlightBooking | AdminHotelBooking>;
   try {

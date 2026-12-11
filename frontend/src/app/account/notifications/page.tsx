@@ -23,7 +23,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
   let unread: number;
   try {
     const [list, count] = await Promise.all([
-      apiServer<Paginated<AppNotification>>('/notifications', { query: { page, limit: 20, unreadOnly: unreadOnly || undefined } }),
+      apiServer<Paginated<AppNotification>>('/notifications', { query: { page, limit: 10, unreadOnly: unreadOnly || undefined } }),
       apiServer<{ unread: number }>('/notifications/unread-count'),
     ]);
     data = list;

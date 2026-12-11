@@ -20,7 +20,7 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Se
   const search = one(sp.search);
   const page = Number(one(sp.page)) || 1;
   const data = await apiServer<Paginated<Provider>>(type === 'airline' ? '/airlines' : '/hotels', {
-    query: { includeInactive: true, search, page, limit: 20 },
+    query: { includeInactive: true, search, page, limit: 10 },
   });
 
   const tab = (t: 'airline' | 'hotel', label: string) => (
