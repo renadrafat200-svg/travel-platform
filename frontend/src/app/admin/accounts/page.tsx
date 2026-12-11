@@ -22,7 +22,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Sea
     role: one(sp.role),
     status: one(sp.status),
     page: Number(one(sp.page)) || 1,
-    limit: 20,
+    limit: 10,
   };
   const data = await apiServer<Paginated<AdminAccount>>('/admin/accounts', { query });
 

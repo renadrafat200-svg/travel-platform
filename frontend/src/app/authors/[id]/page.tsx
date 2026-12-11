@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
-import { PostGrid } from '@/components/blog/PostCard';
+import { PostCard } from '@/components/blog/PostCard';
+import { PagedList } from '@/components/ui/ClientPager';
 import { EmptyState } from '@/components/ui/States';
 import { apiServer } from '@/lib/api/server';
 import { ApiError } from '@/lib/api/types';
@@ -23,7 +24,7 @@ type Props = { params: Promise<{ id: string }> };
 
 const getAuthor = cache(async (id: string) => {
   try {
-    return await apiServer<AuthorPage>(`/authors/${id}`, { auth: false, query: { limit: 30 }, next: { revalidate: BLOG_REVALIDATE_SECONDS, tags: [`author-${id}`, 'posts'] } });
+    return await apiServer<AuthorPage>(`/authors/${id}`, { auth: false, query: { limit: 100 }, next: { revalidate: BLOG_REVALIDATE_SECONDS, tags: [`author-${id}`, 'posts'] } });
   } catch (err) {
     if (err instanceof ApiError && (err.status === 404 || err.status === 400)) notFound();
     throw err;
@@ -58,12 +59,18 @@ export default async function AuthorPageView({ params }: Props) {
       </section>
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h2 className="mb-6 text-2xl font-bold text-ink-900">Posts</h2>
-        {a.posts.items.length === 0 ? <EmptyState title="No published posts yet" /> : <PostGrid posts={a.posts.items} />}
+        {a.posts.items.length === 0 ? <EmptyState title="No published posts yet" /> : (
+          <PagedList className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {a.posts.items.map((p) => (
+              <PostCard key={p.id} post={p} />
+            ))}
+          </PagedList>
+        )}
 
         {a.publicItineraries.length > 0 && (
           <>
             <h2 className="mt-14 mb-6 text-2xl font-bold text-ink-900">Public itineraries</h2>
-            <ul className="divide-y divide-ink-100 overflow-hidden rounded-xl border border-ink-100 bg-white">
+            <PagedList as="ul" className="divide-y divide-ink-100 overflow-hidden rounded-xl border border-ink-100 bg-white">
               {a.publicItineraries.map((it) => (
                 <li key={it.id}>
                   <Link href={`/itineraries/${it.id}`} className="flex items-center gap-5 px-5 py-4 hover:bg-ink-50">
@@ -78,7 +85,7 @@ export default async function AuthorPageView({ params }: Props) {
                   </Link>
                 </li>
               ))}
-            </ul>
+            </PagedList>
           </>
         )}
       </div>

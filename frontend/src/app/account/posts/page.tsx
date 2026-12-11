@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: 'My blog posts', robots: { index: fal
 export default async function MyPostsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
-  const data = await apiServer<Paginated<PostListItem>>('/posts/mine', { query: { page, limit: 20 } });
+  const data = await apiServer<Paginated<PostListItem>>('/posts/mine', { query: { page, limit: 10 } });
   return (
     <>
       <PageHeader title="My blog posts" description="Drafts are only visible to you until you publish them." actions={<ButtonLink href="/account/posts/new">Write a post</ButtonLink>} />

@@ -48,7 +48,7 @@ export default async function FlightBookingsPage({
 
   let data: Data;
   try {
-    data = await apiServer<Data>(`/flights/${encodeURIComponent(id)}/bookings`, { query: { status, page, limit: 20 } });
+    data = await apiServer<Data>(`/flights/${encodeURIComponent(id)}/bookings`, { query: { status, page, limit: 10 } });
   } catch (err) {
     // 403: another airline's flight; 404 / 400: unknown id
     if (err instanceof ApiError && [400, 403, 404].includes(err.status)) notFound();

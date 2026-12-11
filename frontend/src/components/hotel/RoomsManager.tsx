@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { ClientPager, usePaged } from '@/components/ui/ClientPager';
 import { DataTable } from '@/components/ui/DataTable';
 import { ConfirmDialog } from '@/components/ui/Modal';
 import { Money } from '@/components/ui/Money';
@@ -22,6 +23,7 @@ type Action = { kind: 'deactivate' | 'reactivate' | 'delete'; room: Room };
  * possible for a room that was never reserved (the backend says why when it refuses).
  */
 export function RoomsManager({ hotelId, rooms }: { hotelId: string; rooms: Room[] }) {
+  const roomPage = usePaged(rooms); // GEN-05: 10 rooms per page
   const router = useRouter();
   const toast = useToast();
   const [editing, setEditing] = useState<Room | 'new' | null>(null);
@@ -76,7 +78,7 @@ export function RoomsManager({ hotelId, rooms }: { hotelId: string; rooms: Room[
       </div>
 
       <DataTable<Room>
-        rows={rooms}
+        rows={roomPage.pageItems}
         rowKey={(r) => r.id}
         empty="No rooms yet. Add your first room."
         columns={[
@@ -116,6 +118,7 @@ export function RoomsManager({ hotelId, rooms }: { hotelId: string; rooms: Room[
           },
         ]}
       />
+      <ClientPager page={roomPage.page} totalPages={roomPage.totalPages} onChange={roomPage.setPage} />
 
       {editing && (
         <RoomFormModal
