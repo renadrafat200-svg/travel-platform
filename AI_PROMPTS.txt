@@ -661,3 +661,29 @@ bonuses were already built. It removed the last unused placeholder file,
 cleaned up this log and added the frontend run steps, the rendering
 table and the bonus pages to the README. I reviewed and merged the PR.
 ================================================
+Date: 2026-12-11
+Student: Renad Raafat (Team leader)
+Tool: Claude
+Related Requirement: Workbook check of all rows (GEN-05), optional bonuses
+ACC-02, FLT-27, GEN-01-B, email on the deployed site
+
+Prompt:
+Check every requirement in the Excel workbook. / I need all bonuses
+done; make sure not to break anything.
+
+How the output was used:
+Claude compared all 105 mandatory and 11 bonus rows with the code and the
+running app. It fixed GEN-05 (page size 10 on every list, plus pages for
+the author page, comments and hotel rooms) and finished the three bonuses
+that were only partly done: booking is now blocked until the email is
+confirmed (ACC-02, switchable with REQUIRE_EMAIL_VERIFICATION), new
+moderators get an invitation email without the password (GEN-01-B), and
+a flight change to a cheaper flight refunds the difference while a
+change to a more expensive flight is paid with Stripe first and applied
+only after the webhook (FLT-27, seats held 10 minutes, late payments
+refunded, cancellation refunds split across the payments). Emails can
+also go through Brevo's HTTPS API because Railway blocks SMTP. It tested
+everything end to end against a local Stripe stand-in (normal flight and
+hotel payments, refunds and seat counts unchanged) and re-ran the page
+check for every role. I reviewed and merged the pull requests.
+================================================

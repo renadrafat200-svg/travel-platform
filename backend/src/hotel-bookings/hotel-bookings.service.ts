@@ -121,6 +121,7 @@ export class HotelBookingsService {
    * unique (room, night) index rejects it, the transaction is rolled back and NOTHING is held.
    */
   async create(user: AuthUser, dto: CreateHotelBookingDto) {
+    await this.users.assertCanBook(user.id); // ACC-02 (optional): confirmed email first
     // 1. Active hotel, valid dates (check-out after check-in, check-in not in the past)
     const hotel = await this.hotels.getById(dto.hotelId);
     if (!hotel.isActive) throw new NotFoundException('Hotel not found');

@@ -83,6 +83,11 @@ class EnvironmentVariables {
   @IsString()
   MAIL_FROM?: string;
 
+  /** ACC-02: "false" lets unconfirmed accounts book (default: required when emails can be sent) */
+  @IsOptional()
+  @IsString()
+  REQUIRE_EMAIL_VERIFICATION?: string;
+
   /** Send emails over HTTPS through Brevo (for hosts that block SMTP ports, e.g. Railway's free plan) */
   @IsOptional()
   @IsString()

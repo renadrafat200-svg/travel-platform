@@ -18,7 +18,7 @@ import type { Request } from 'express';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Public } from '../common/decorators/public.decorator';
 import type { AuthUser } from '../common/interfaces/auth-user.interface';
-import { CreatePaymentDto, RetryPaymentDto } from './dto/payment.dto';
+import { CreateFlightChangePaymentDto, CreatePaymentDto, RetryPaymentDto } from './dto/payment.dto';
 import { PaymentsService } from './payments.service';
 
 @ApiTags('Payments')
@@ -45,6 +45,21 @@ export class PaymentsController {
   }
 
   /** Stripe calls this; it is not for users. Declared before ":id" routes. */
+  @Post('flight-change')
+  @ApiOperation({
+    summary: 'Pay the fare difference to change my flight to a more expensive one (FLT-27, optional)',
+    description:
+      'Holds the seats on the new flight for 10 minutes and returns a clientSecret for Stripe Elements. ' +
+      'The change is applied only when the Stripe webhook confirms the payment; if it cannot be applied any more, the payment is refunded. ' +
+      'Call again after a declined card: the hold is kept and a new PaymentIntent is created.',
+  })
+  @ApiCreatedResponse({ description: '{ paymentId, clientSecret, amount, currency, status, holdExpiresAt, change }' })
+  @ApiBadRequestResponse({ description: 'Not a pricier flight, not paid, departed, or different airline/route/cabin' })
+  @ApiConflictResponse({ description: 'No seats left, or another change is waiting for payment' })
+  createChangePayment(@CurrentUser() user: AuthUser, @Body() dto: CreateFlightChangePaymentDto) {
+    return this.payments.createChangePayment(user, dto);
+  }
+
   @Public()
   @Post('webhook')
   @HttpCode(200)

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Res, StreamableFile } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, Res, StreamableFile } from '@nestjs/common';
 import {
     ApiBadRequestResponse,
     ApiConflictResponse,
@@ -115,7 +115,9 @@ export class FlightBookingsController {
     @ApiOperation({
         summary: 'Move one flight of my paid booking to another flight of the same airline and route (FLT-27, optional)',
         description:
-            'Same cabin class; the new fare for the same passengers must not be higher than the fare paid (the price paid stays the same). Seats move atomically, ticket numbers stay, and I get a notification.',
+            'Same cabin class. Same fare: nothing to pay. Lower fare: the difference is refunded to my card (Stripe). ' +
+            'Higher fare: rejected here; pay the difference with POST /api/payments/flight-change and the change is applied when Stripe confirms it. ' +
+            'Seats move atomically, ticket numbers stay, and I get a notification.',
     })
     @ApiOkResponse({ description: 'The booking with the new flight and its change history' })
     @ApiBadRequestResponse({ description: 'Not paid, departed, different airline/route/cabin, higher fare or wrong order' })
@@ -123,6 +125,16 @@ export class FlightBookingsController {
     @ApiNotFoundResponse({ description: 'Booking or flight not found' })
     changeFlight(@CurrentUser() user: AuthUser, @Param('id') id: string, @Body() dto: ChangeFlightDto) {
         return this.changes.changeFlight(user, id, dto);
+    }
+
+    @Delete(':id/pending-change')
+    @ApiOperation({
+        summary: 'Give up a change to a pricier flight that was not paid (FLT-27, optional)',
+        description: 'Releases the seats held on the new flight. The booking keeps its current flight.',
+    })
+    @ApiOkResponse({ description: 'The booking' })
+    cancelPendingChange(@CurrentUser() user: AuthUser, @Param('id') id: string) {
+        return this.changes.cancelPendingChange(user, id);
     }
 
     @Get(':id/cancel-preview')

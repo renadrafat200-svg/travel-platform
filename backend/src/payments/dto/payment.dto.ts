@@ -33,3 +33,18 @@ export class CreatePaymentDto extends TestPaymentMethodDto {
 }
 
 export class RetryPaymentDto extends TestPaymentMethodDto {}
+
+/** FLT-27 (optional): pay the fare difference of a change to a more expensive flight */
+export class CreateFlightChangePaymentDto extends TestPaymentMethodDto {
+  @ApiProperty({ description: 'Id of my Confirmed flight booking' })
+  @IsMongoId({ message: 'bookingId must be a valid booking id' })
+  bookingId: string;
+
+  @ApiProperty({ description: 'The flight of the booking to replace (its flightId)' })
+  @IsMongoId()
+  currentFlightId: string;
+
+  @ApiProperty({ description: 'The new, more expensive flight: same airline, same route, same cabin class' })
+  @IsMongoId()
+  newFlightId: string;
+}

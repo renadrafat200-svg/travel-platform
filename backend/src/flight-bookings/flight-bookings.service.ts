@@ -14,6 +14,7 @@ import { ProviderType, Role } from '../common/enums/role.enum';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
 import { assertManagesProvider, assertOwnerOrAdmin } from '../common/utils/ownership';
 import { FlightsService } from '../flights/flights.service';
+import { UsersService } from '../users/users.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { NotificationType } from '../notifications/schemas/notification.schema';
 import { Flight, FlightDocument, FlightStatus } from '../flights/schemas/flight.schema';
@@ -100,6 +101,7 @@ export class FlightBookingsService {
         private readonly flights: FlightsService,
         private readonly airlines: AirlinesService,
         private readonly notifications: NotificationsService,
+        private readonly users: UsersService,
     ) { }
 
     /** Nest calls this at startup. When an airline cancels a flight (FLT-06), its bookings are cancelled here too */
@@ -117,6 +119,7 @@ export class FlightBookingsService {
      * The hold is saved as a pending booking whose price already includes the fares.
      */
     async hold(user: AuthUser, dto: HoldFlightDto) {
+        await this.users.assertCanBook(user.id); // ACC-02 (optional): confirmed email first
         const counts = {
             adults: dto.adults,
             children: dto.children ?? 0,
@@ -543,6 +546,7 @@ export class FlightBookingsService {
             .exec();
         if (!updated) throw new ConflictException('This booking changed meanwhile; please reload it');
         await this.releaseSeats(updated);
+        await this.releasePendingChange(booking); // FLT-27: an unpaid change to another flight
         // PAY-03: the Stripe refund is issued by PaymentsService (Member 6), which picks up refundStatus "pending".
         await this.notifications.notify(
             updated.user,
@@ -591,6 +595,7 @@ export class FlightBookingsService {
                 .exec();
             if (!updated) continue; // someone else changed it first; they already handled the seats
             await this.releaseSeats(updated);
+            await this.releasePendingChange(b); // FLT-27: an unpaid change to another flight
             cancelled++;
             // PAY-03: paid bookings are refunded in full by PaymentsService (refundStatus "pending").
             await this.notifications.notify(
@@ -1059,6 +1064,24 @@ export class FlightBookingsService {
         return booking;
     }
 
+    /**
+     * FLT-27 (optional): gives back the seats held for an unpaid change to a pricier flight.
+     * Atomic: only the call that removes this exact pending change releases its seats.
+     */
+    async releasePendingChange(booking: FlightBooking): Promise<boolean> {
+        const pc = booking.pendingChange;
+        if (!pc) return false;
+        const res = await this.bookingModel
+            .updateOne(
+                { _id: booking._id, 'pendingChange.toFlight': pc.toFlight, 'pendingChange.expiresAt': pc.expiresAt },
+                { $unset: { pendingChange: 1 } },
+            )
+            .exec();
+        if (res.modifiedCount === 0) return false;
+        await this.seats.release(pc.toFlight, pc.toCabinId, pc.seats);
+        return true;
+    }
+
     /** Gives the seats back, and frees any chosen seat numbers (FLT-28) */
     private async releaseSeats(booking: FlightBooking) {
         await this.seatAssignmentModel.deleteMany({ booking: booking._id }).exec();
@@ -1145,7 +1168,17 @@ export class FlightBookingsService {
                 changedAt: c.changedAt,
                 from: { flightNumber: c.fromFlightNumber, departureUtc: c.fromDeparture },
                 to: { flightNumber: c.toFlightNumber, departureUtc: c.toDeparture },
+                fareDifference: c.fareDifference ?? 0,
+                refundStatus: c.refundStatus,
             })),
+            pendingChange: b.pendingChange
+                ? {
+                      legIndex: b.pendingChange.legIndex,
+                      newFlightId: b.pendingChange.toFlight.toString(),
+                      difference: b.pendingChange.difference,
+                      expiresAt: b.pendingChange.expiresAt,
+                  }
+                : null,
             createdAt: b.createdAt,
         };
     }
