@@ -13,11 +13,12 @@ import Stripe from 'stripe';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
 import { assertOwnerOrAdmin } from '../common/utils/ownership';
 import { PLATFORM_CURRENCY } from '../config/platform.constants';
+import { FlightBookingChangesService } from '../flight-bookings/flight-booking-changes.service';
 import { FlightBookingsService } from '../flight-bookings/flight-bookings.service';
 import { HotelBookingsService } from '../hotel-bookings/hotel-bookings.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { NotificationType } from '../notifications/schemas/notification.schema';
-import { CreatePaymentDto, RetryPaymentDto } from './dto/payment.dto';
+import { CreateFlightChangePaymentDto, CreatePaymentDto, RetryPaymentDto } from './dto/payment.dto';
 import { Payment, PaymentDocument, PaymentStatus } from './schemas/payment.schema';
 import { BookingType } from './schemas/policy-acceptance.schema';
 import { PoliciesService } from './policies.service';
@@ -54,6 +55,7 @@ export class PaymentsService {
     private readonly hotelBookings: HotelBookingsService,
     private readonly notifications: NotificationsService,
     private readonly refunds: RefundsService,
+    private readonly flightChanges: FlightBookingChangesService,
   ) {}
 
   // =====================================================================================
@@ -72,6 +74,7 @@ export class PaymentsService {
         bookingType: dto.bookingType,
         booking: new Types.ObjectId(dto.bookingId),
         status: PaymentStatus.PENDING,
+        purpose: { $ne: 'change' },
       })
       .sort({ createdAt: -1 })
       .exec();
@@ -88,6 +91,9 @@ export class PaymentsService {
   /** POST /api/payments/:id/retry: a new attempt for the same booking while the hold lasts */
   async retry(user: AuthUser, id: string, dto: RetryPaymentDto) {
     const previous = await this.getOwnedPayment(user, id);
+    if (previous.purpose === 'change') {
+      throw new BadRequestException('To retry a flight change payment, call POST /api/payments/flight-change again');
+    }
     if (previous.status === PaymentStatus.SUCCEEDED || previous.status === PaymentStatus.REFUNDED) {
       throw new ConflictException(`This payment already ${previous.status}; nothing to retry`);
     }
@@ -101,11 +107,53 @@ export class PaymentsService {
         bookingType: previous.bookingType,
         booking: previous.booking,
         status: PaymentStatus.PENDING,
+        purpose: { $ne: 'change' },
       })
       .exec();
     for (const p of open) await this.cancelIntent(p, PaymentStatus.CANCELLED);
 
     return this.newAttempt(user, chargeable, dto.testPaymentMethod);
+  }
+
+  /**
+   * POST /api/payments/flight-change (FLT-27, optional): pay the fare difference to move a paid
+   * flight booking to a more expensive flight. The seats on the new flight are held for 10 minutes;
+   * the change is applied ONLY when the webhook confirms the payment. Calling it again (e.g. after a
+   * declined card) keeps the hold and starts a new PaymentIntent.
+   */
+  async createChangePayment(user: AuthUser, dto: CreateFlightChangePaymentDto) {
+    const change = await this.flightChanges.prepareChange(user, dto.bookingId, dto);
+    const secondsLeft = (new Date(change.expiresAt).getTime() - Date.now()) / 1000;
+    if (secondsLeft < MIN_SECONDS_LEFT) {
+      throw new BadRequestException('The hold on the new flight has (almost) expired. Start the change again.');
+    }
+    // Only one open attempt per change
+    const open = await this.paymentModel
+      .find({ bookingType: BookingType.FLIGHT, booking: new Types.ObjectId(dto.bookingId), purpose: 'change', status: PaymentStatus.PENDING })
+      .exec();
+    for (const p of open) await this.cancelIntent(p, PaymentStatus.CANCELLED);
+
+    const stripe = this.stripeService.stripe;
+    const intent = await this.stripeService.call(() => stripe.paymentIntents.create({
+      amount: toCents(change.difference),
+      currency: PLATFORM_CURRENCY.toLowerCase(),
+      description: `Flight change ${change.reference}: fare difference`,
+      metadata: { bookingType: 'flight', bookingId: dto.bookingId, userId: user.id, reference: change.reference, purpose: 'change' },
+      automatic_payment_methods: { enabled: true, allow_redirects: 'never' },
+    }));
+    const payment = await this.paymentModel.create({
+      user: new Types.ObjectId(user.id),
+      bookingType: BookingType.FLIGHT,
+      booking: new Types.ObjectId(dto.bookingId),
+      stripePaymentId: intent.id,
+      amount: change.difference,
+      currency: PLATFORM_CURRENCY,
+      status: PaymentStatus.PENDING,
+      purpose: 'change',
+      holdExpiresAt: new Date(change.expiresAt),
+    });
+    await this.flightChanges.attachChangePayment(dto.bookingId, intent.id);
+    return { ...(await this.startView(payment, intent, dto.testPaymentMethod)), change };
   }
 
   /** GET /api/payments/:id (owner or admin). Also refreshes the status from Stripe. */
@@ -179,7 +227,9 @@ export class PaymentsService {
 
     try {
       // Verified by Stripe: now (and only now) the booking is confirmed
-      if (payment.bookingType === BookingType.FLIGHT) {
+      if (payment.purpose === 'change') {
+        await this.flightChanges.applyPaidChange(payment.booking.toString(), intent.id); // FLT-27
+      } else if (payment.bookingType === BookingType.FLIGHT) {
         await this.flightBookings.confirm(payment.booking.toString(), intent.id);
       } else {
         await this.hotelBookings.confirm(payment.booking.toString(), intent.id);
@@ -415,6 +465,7 @@ export class PaymentsService {
       bookingType: type,
       booking: new Types.ObjectId(bookingId),
       status: PaymentStatus.SUCCEEDED,
+      purpose: { $ne: 'change' },
     });
     if (paid) {
       throw new ConflictException('This booking is already paid; it is confirmed when Stripe notifies us');

@@ -154,8 +154,62 @@ export class FlightChange {
 
     @Prop({ required: true })
     toDeparture: Date;
+
+    /** Fare difference in USD: > 0 paid by the user, < 0 refunded to the user, 0/none = same fare */
+    @Prop()
+    fareDifference?: number;
+
+    /** Stripe PaymentIntent that paid a higher fare */
+    @Prop()
+    paymentReference?: string;
+
+    /** A lower fare: the refund of the difference ("pending" until Stripe confirms) */
+    @Prop({ enum: ['pending', 'refunded', 'failed'] })
+    refundStatus?: 'pending' | 'refunded' | 'failed';
+
+    @Prop()
+    refundReference?: string;
 }
 const FlightChangeSchema = SchemaFactory.createForClass(FlightChange);
+
+/**
+ * FLT-27 (optional): a change to a MORE expensive flight, waiting for the fare difference.
+ * The seats on the new flight are held (like FLT-22) until expiresAt; the change is applied
+ * only when the Stripe webhook confirms the payment of the difference.
+ */
+@Schema({ _id: false })
+export class PendingFlightChange {
+    @Prop({ required: true })
+    legIndex: number;
+
+    @Prop({ type: Types.ObjectId, required: true })
+    fromFlight: Types.ObjectId;
+
+    @Prop({ type: Types.ObjectId, required: true })
+    toFlight: Types.ObjectId;
+
+    @Prop({ type: Types.ObjectId, required: true })
+    toCabinId: Types.ObjectId;
+
+    @Prop({ required: true, min: 1 })
+    seats: number;
+
+    /** Fare of the new flight for the same passengers */
+    @Prop({ required: true, min: 0 })
+    newFare: number;
+
+    /** What the user pays now: newFare - the fare paid */
+    @Prop({ required: true, min: 0 })
+    difference: number;
+
+    @Prop({ required: true })
+    expiresAt: Date;
+
+    /** The Stripe PaymentIntent of the latest attempt */
+    @Prop()
+    paymentReference?: string;
+}
+const PendingFlightChangeSchema = SchemaFactory.createForClass(PendingFlightChange);
 
 @Schema({ timestamps: true })
 export class FlightBooking {
@@ -235,6 +289,10 @@ export class FlightBooking {
     /** FLT-27 (optional): flight changes, oldest first */
     @Prop({ type: [FlightChangeSchema], default: [] })
     changes: FlightChange[];
+
+    /** FLT-27 (optional): a change to a pricier flight waiting for payment */
+    @Prop({ type: PendingFlightChangeSchema })
+    pendingChange?: PendingFlightChange;
 
     /** PAY-03: Stripe refund id, set by markRefunded() */
     @Prop()

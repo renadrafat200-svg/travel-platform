@@ -50,6 +50,10 @@ export class Payment {
   @Prop({ type: String, enum: PaymentStatus, default: PaymentStatus.PENDING, index: true })
   status: PaymentStatus;
 
+  /** "change" = FLT-27 (optional) fare difference for a flight change; missing = paying the booking itself */
+  @Prop({ type: String, enum: ['booking', 'change'] })
+  purpose?: 'booking' | 'change';
+
   /** Copied from the booking so the expiry job can find attempts to cancel */
   @Prop({ required: true })
   holdExpiresAt: Date;
