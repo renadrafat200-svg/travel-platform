@@ -38,6 +38,9 @@ export class ReferenceSeederService implements OnApplicationBootstrap {
     const attractionRows = this.load('Attractions.csv');
 
     // Check the files are consistent before writing anything
+    // City ids are matched case-insensitively (the official Airports file writes "Luxor", other rows "cairo"):
+    // they are stored lower-case, and every lookup lower-cases the id it is given.
+    for (const r of [...cityRows, ...airportRows, ...attractionRows]) r.city_id = r.city_id.trim().toLowerCase();
     const countryCodes = new Set(countryRows.map((r) => r.code));
     const cityIds = new Set(cityRows.map((r) => r.city_id));
     const problems: string[] = [];

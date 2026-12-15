@@ -63,7 +63,7 @@ export class Cabin {
   @Prop({ required: true, min: 0 })
   availableSeats: number;
 
-  /** FLT-04: the cabin fare in USD (> 0) */
+  /** FLT-04: the cabin fare in EGP (> 0) */
   @Prop({ required: true, min: 0.01 })
   price: number;
 
@@ -109,8 +109,8 @@ export class Flight {
   @Prop({ required: true, min: 1 })
   durationMinutes: number;
 
-  /** Always the platform currency, USD (PAY-04) */
-  @Prop({ required: true, uppercase: true, default: 'USD' })
+  /** Always the platform currency, EGP (PAY-04) */
+  @Prop({ required: true, uppercase: true, default: 'EGP' })
   currency: string;
 
   @Prop({ type: [CabinSchema], default: [] })

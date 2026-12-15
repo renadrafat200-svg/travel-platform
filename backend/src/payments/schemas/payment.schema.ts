@@ -40,7 +40,7 @@ export class Payment {
   @Prop({ required: true, unique: true })
   stripePaymentId: string;
 
-  /** In the platform currency (USD), not cents */
+  /** In the platform currency (EGP), not cents */
   @Prop({ required: true, min: 0 })
   amount: number;
 

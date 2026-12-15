@@ -687,3 +687,28 @@ everything end to end against a local Stripe stand-in (normal flight and
 hotel payments, refunds and seat counts unchanged) and re-ran the page
 check for every role. I reviewed and merged the pull requests.
 ================================================
+Date: 2026-12-15
+Student: Renad Raafat (Team leader)
+Tool: Claude
+Related Requirement: Final evaluation Seed List, PAY-04 (platform currency
+EGP), official reference datasets
+
+Prompt:
+This is the dataset the TA was talking about, what do I do with it? /
+The evaluation is tomorrow around 2 PM.
+
+How the output was used:
+Claude read the student pack and found two gaps: the platform currency had
+to be EGP (it was USD) and the official airports add LXR / Luxor. It
+switched the platform currency and every price label to EGP, added LXR and
+the Luxor city to backend/data, and wrote eval:seed / eval:reset (take the
+evaluation date D) and eval:prep (10-minute hold, 15-minute login lock,
+30-minute idle session) using the app's own services, so every confirmed
+booking is a real Stripe test payment. It also fixed a retried
+payment_intent.succeeded webhook refunding a booking that this same payment
+had already confirmed (and that was later cancelled or completed). It
+tested the scripts on a local database with a Stripe stand-in, checked every
+Seed List row with a verification script and the main pages in the
+browser. I reviewed and merged the pull request and ran the seed on our
+Atlas database.
+================================================

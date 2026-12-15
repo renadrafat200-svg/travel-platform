@@ -129,7 +129,7 @@ export function NewHotelForm({ cities }: { cities: City[] }) {
         </div>
         <p className="text-sm text-ink-500">
           Refunds start as 100% (7+ days before check-in), 50% (2+ days), then none. Photos, rooms and refund rules are managed by the
-          hotel’s moderator. Prices are in USD.
+          hotel’s moderator. Prices are in EGP.
         </p>
         <div className="flex flex-wrap items-center justify-end gap-3">
           <Link href="/admin/providers?type=hotel" className="text-sm font-medium text-ink-700 hover:underline">

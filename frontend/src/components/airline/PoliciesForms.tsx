@@ -53,7 +53,7 @@ export function BaggagePolicyForm({ airline }: { airline: Airline }) {
       <form onSubmit={submit} className="space-y-4">
         {error && <Alert kind="error">{error}</Alert>}
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Price of one extra bag (USD)" htmlFor="bp-price" required>
+          <Field label="Price of one extra bag (EGP)" htmlFor="bp-price" required>
             <Input id="bp-price" type="number" min={0.01} step={0.01} required value={extraBagPrice} onChange={(e) => setPrice(e.target.value)} />
           </Field>
           <Field label="Most extra bags per passenger" htmlFor="bp-max" required hint="0 means extra bags are not sold">

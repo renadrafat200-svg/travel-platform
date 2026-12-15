@@ -7,7 +7,7 @@ export type UserDocument = HydratedDocument<User>;
 @Schema({ _id: false })
 export class UserPreferences {
   /** ISO 4217 code used for itinerary budget totals, e.g. EGP, USD, EUR */
-  @Prop({ default: 'USD', uppercase: true, trim: true })
+  @Prop({ default: 'EGP', uppercase: true, trim: true })
   currency: string;
 
   /** Optional bonus: also send in-app notifications by email (on by default) */

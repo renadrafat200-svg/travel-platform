@@ -12,7 +12,7 @@ import { parseAmenities } from './HotelProfileForm';
 
 /**
  * HTL-03 / HTL-05: add or edit a room in a dialog. Number or name unique in the hotel, beds,
- * max occupancy ≥ 1, price per night > 0 (USD). A new price only applies to new reservations.
+ * max occupancy ≥ 1, price per night > 0 (EGP). A new price only applies to new reservations.
  */
 export function RoomFormModal({
   hotelId,
@@ -101,7 +101,7 @@ export function RoomFormModal({
           <Field label="Max occupancy" htmlFor="rf-occ" required hint="Adults + children">
             <Input id="rf-occ" type="number" inputMode="numeric" min={1} max={20} step={1} required value={maxOccupancy} onChange={(e) => setMaxOccupancy(e.target.value)} />
           </Field>
-          <Field label="Price per night (USD)" htmlFor="rf-price" required hint={room ? 'Existing reservations keep their price' : undefined}>
+          <Field label="Price per night (EGP)" htmlFor="rf-price" required hint={room ? 'Existing reservations keep their price' : undefined}>
             <Input id="rf-price" type="number" inputMode="decimal" min={0.01} step={0.01} required value={price} onChange={(e) => setPrice(e.target.value)} />
           </Field>
         </div>

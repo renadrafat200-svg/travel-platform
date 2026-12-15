@@ -70,6 +70,6 @@ export class StripeService {
   }
 }
 
-/** PAY-04: Stripe works in the smallest currency unit (cents for USD) */
+/** PAY-04: Stripe works in the smallest currency unit (piastres for EGP) */
 export const toCents = (amount: number) => Math.round(amount * 100);
 export const fromCents = (cents: number) => Math.round(cents) / 100;

@@ -729,7 +729,9 @@ export class FlightBookingsService {
     async confirm(id: string, paymentReference: string) {
         const booking = await this.bookingModel.findById(id).exec();
         if (!booking) throw new NotFoundException('Booking not found');
-        if (booking.status === BookingStatus.CONFIRMED) return this.toView(booking); // webhook retried
+        // Webhook delivered again: this payment already confirmed the booking (it may be cancelled or
+        // completed by now; a cancellation refund is handled separately), so nothing to do and nothing to refund
+        if (booking.status === BookingStatus.CONFIRMED || booking.paymentReference === paymentReference) return this.toView(booking);
 
         const airlines = await this.airlines.summaries(booking.legs.map((l) => l.airline));
         // toObject() first: spreading a Mongoose sub-document would not copy its fields
@@ -1007,7 +1009,7 @@ export class FlightBookingsService {
 
     /**
      * Price of `bags` extra bags on one flight (FLT-08, FLT-19): the airline's price per extra bag,
-     * in USD. No passenger may add more than the airline's maximum extra bags.
+     * in EGP. No passenger may add more than the airline's maximum extra bags.
      */
     private async baggageFee(
         airlineId: Types.ObjectId,

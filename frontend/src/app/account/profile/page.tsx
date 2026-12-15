@@ -17,7 +17,7 @@ export default async function ProfilePage() {
   // Read fresh (not the cached session) so the page shows what was just saved
   const [profile, currencies] = await Promise.all([
     apiServer<Profile>('/users/me'),
-    apiServer<string[]>('/currencies').catch(() => ['USD']),
+    apiServer<string[]>('/currencies').catch(() => ['EGP']),
   ]);
 
   return (

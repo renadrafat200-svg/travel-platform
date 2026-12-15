@@ -142,7 +142,7 @@ export default async function HomePage() {
         <section className="mt-14 flex flex-col items-start gap-5 rounded-2xl bg-brand-600 px-6 py-10 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <div>
             <h2 className="text-2xl font-bold sm:text-3xl">Your next trip starts with an account.</h2>
-            <p className="mt-2 text-brand-100">Free. Save favourites, book in USD and keep every plan in one place.</p>
+            <p className="mt-2 text-brand-100">Free. Save favourites, book in EGP and keep every plan in one place.</p>
           </div>
           <ButtonLink href="/register" size="lg" variant="secondary" className="shrink-0 border-transparent">Create an account</ButtonLink>
         </section>

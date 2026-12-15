@@ -66,7 +66,7 @@ export function Modal({
 
 /**
  * Ask before anything that cannot be undone (delete, cancel, publish, pay).
- * <ConfirmDialog open={open} title="Cancel booking?" message="You get 50 USD back." danger
+ * <ConfirmDialog open={open} title="Cancel booking?" message="You get 50 EGP back." danger
  *   confirmLabel="Cancel booking" loading={busy} onConfirm={doCancel} onCancel={() => setOpen(false)} />
  */
 export function ConfirmDialog({

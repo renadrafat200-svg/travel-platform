@@ -553,11 +553,10 @@ export class HotelBookingsService {
    */
   async confirm(id: string, paymentIntentId: string) {
     const booking = await this.getById(id);
-    if (
-      booking.status === Status.CONFIRMED &&
-      booking.paymentReference === paymentIntentId
-    ) {
-      return this.toView(booking); // webhook retried
+    // Webhook delivered again: this payment already confirmed the reservation (it may be cancelled or
+    // completed by now; a cancellation refund is handled separately), so nothing to do and nothing to refund
+    if (booking.paymentReference === paymentIntentId) {
+      return this.toView(booking);
     }
     const confirmed = await this.bookingModel
       .findOneAndUpdate(
