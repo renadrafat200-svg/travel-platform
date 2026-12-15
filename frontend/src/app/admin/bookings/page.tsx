@@ -11,7 +11,8 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { apiServer } from '@/lib/api/server';
 import type { Paginated } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
-import { formatDate, formatDateTime } from '@/lib/format';
+import { formatDate } from '@/lib/format';
+import { formatDeparture } from '@/lib/flight-bookings';
 
 export const metadata: Metadata = { title: 'All bookings', robots: { index: false } };
 
@@ -89,7 +90,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
                 <ul className="space-y-0.5">
                   {b.flights.map((f) => (
                     <li key={f.flightNumber + f.departureUtc}>
-                      {f.flightNumber} {f.route} <span className="text-xs text-slate-500">· {formatDateTime(f.departureUtc)} UTC · {f.cabinClass}</span>
+                      {f.flightNumber} {f.route} <span className="text-xs text-slate-500">· {formatDeparture(f)} · {f.cabinClass}</span>
                     </li>
                   ))}
                 </ul>

@@ -23,6 +23,9 @@ export interface BookedFlight {
   /** "CAI-DXB" */
   route: string;
   departureUtc: string;
+  /** Departure in the origin airport's local time, "2026-12-21T08:30" (GEN-06) */
+  departureLocal?: string;
+  departureTimeZone?: string;
   cabinClass: CabinClass;
   seats: number;
   fareAmount: number;
@@ -174,6 +177,18 @@ export function checkoutHref(bookingId: string): string {
 /** Still inside the 10-minute hold */
 export function holdActive(b: Pick<FlightBooking, 'status' | 'holdExpiresAt'>): boolean {
   return b.status === 'pending' && !!b.holdExpiresAt && new Date(b.holdExpiresAt).getTime() > Date.now();
+}
+
+/**
+ * Departure shown in the origin airport's local time (GEN-06): "21 Dec 2026, 08:30 (CAI local time)".
+ * Falls back to UTC only when the backend did not send the local time.
+ */
+export function formatDeparture(f: { route?: string; departureUtc: string; departureLocal?: string }): string {
+  if (!f.departureLocal) return formatUtc(f.departureUtc);
+  const [date, time] = f.departureLocal.split('T');
+  const day = new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const origin = f.route?.split('-')[0];
+  return `${day}, ${time.slice(0, 5)}${origin ? ` (${origin} local time)` : ' local time'}`;
 }
 
 /** "18 Dec 2026, 14:16 UTC": the same on the server and in every browser */

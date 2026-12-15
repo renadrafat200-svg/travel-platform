@@ -9,7 +9,7 @@ import { Alert } from '@/components/ui/States';
 import { apiServer } from '@/lib/api/server';
 import { ApiError } from '@/lib/api/types';
 import { requireSession } from '@/lib/auth/session';
-import { formatUtc, holdActive, type FlightBooking } from '@/lib/flight-bookings';
+import { formatDeparture, holdActive, type FlightBooking } from '@/lib/flight-bookings';
 
 export const metadata: Metadata = { title: 'Checkout', robots: { index: false } };
 
@@ -67,7 +67,7 @@ export default async function FlightCheckoutPage({ params }: { params: Promise<{
                       <span className="block font-semibold text-ink-900">
                         {f.flightNumber} {f.route.replace('-', ' → ')}
                       </span>
-                      <span className="text-ink-500">{formatUtc(f.departureUtc)}</span>
+                      <span className="text-ink-500">{formatDeparture(f)}</span>
                     </span>
                     <Money amount={f.amount} className="shrink-0 font-medium" />
                   </li>
