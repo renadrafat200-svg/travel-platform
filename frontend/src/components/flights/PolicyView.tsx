@@ -28,7 +28,7 @@ export function BaggagePolicyView({ policy }: { policy: BaggagePolicy }) {
     <div className="space-y-1 text-sm text-slate-700">
       {policy.maxExtraBags > 0 ? (
         <p>
-          Extra bags: <Money amount={policy.extraBagPrice} currency={policy.currency ?? 'USD'} className="font-medium" /> each, up to{' '}
+          Extra bags: <Money amount={policy.extraBagPrice} currency={policy.currency ?? 'EGP'} className="font-medium" /> each, up to{' '}
           {policy.maxExtraBags} per passenger.
         </p>
       ) : (

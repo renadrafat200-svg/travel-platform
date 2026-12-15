@@ -134,7 +134,8 @@ export function CurrencyPicker({ options, placeholder = 'Currency', ...rest }: C
   const opts = useMemo<PickerOption[]>(() => {
     const byCode = new Map<string, string[]>();
     for (const c of items) byCode.set(c.currency, [...(byCode.get(c.currency) ?? []), c.name]);
-    // USD is the platform currency (PAY-04), so it is always offered
+    // EGP is the platform currency (PAY-04), so it is always offered
+    if (!byCode.has('EGP')) byCode.set('EGP', ['Egyptian pound']);
     if (!byCode.has('USD')) byCode.set('USD', ['US dollar']);
     return [...byCode.entries()]
       .sort(([a], [b]) => a.localeCompare(b))

@@ -282,7 +282,7 @@ export class HotelSearchDto {
   rooms: number = 1;
 
   @ApiPropertyOptional({
-    description: 'Lowest price per night (USD) of the cheapest qualifying room',
+    description: 'Lowest price per night (EGP) of the cheapest qualifying room',
   })
   @IsOptional()
   @IsNumber()
@@ -291,7 +291,7 @@ export class HotelSearchDto {
 
   @ApiPropertyOptional({
     description:
-      'Highest price per night (USD) of the cheapest qualifying room',
+      'Highest price per night (EGP) of the cheapest qualifying room',
   })
   @IsOptional()
   @IsNumber()

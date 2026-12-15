@@ -46,7 +46,7 @@ const SLOW_AFTER_MS = 45000;
 interface Props {
   type: BookingType;
   bookingId: string;
-  /** The USD total */
+  /** The EGP total */
   amount: number;
   /** ISO time the hold ends */
   holdExpiresAt: string;

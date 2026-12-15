@@ -97,7 +97,7 @@ export function ChangeFlight({ bookingId, flight, counts }: { bookingId: string;
       });
       toast.success(
         difference < 0
-          ? `Flight changed. The cheaper fare's difference (${difference * -1} USD) is refunded to your card.`
+          ? `Flight changed. The cheaper fare's difference (${difference * -1} EGP) is refunded to your card.`
           : 'Flight changed. Your e-ticket is updated.',
       );
       setOpen(false);

@@ -33,7 +33,7 @@ export class Refund {
   @Prop({ index: true, sparse: true })
   stripeRefundId?: string;
 
-  /** USD, not cents */
+  /** EGP, not piastres */
   @Prop({ required: true, min: 0 })
   amount: number;
 

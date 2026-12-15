@@ -145,7 +145,7 @@ export class HotelBooking {
   @Prop({ required: true, min: 0 })
   totalAmount: number;
 
-  /** Always the platform currency (PAY-04): USD */
+  /** Always the platform currency (PAY-04): EGP */
   @Prop({ required: true, uppercase: true })
   currency: string;
 

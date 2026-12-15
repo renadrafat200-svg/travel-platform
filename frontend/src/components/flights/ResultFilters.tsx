@@ -67,10 +67,10 @@ export function ResultFilters({ airlines }: { airlines: { id: string; name: stri
       <form onSubmit={apply} className="space-y-4 border-t border-slate-100 pt-4">
         <p className="text-sm font-semibold text-slate-900">Filters</p>
         <div className="grid grid-cols-2 gap-2">
-          <Field label="Min total ($)" htmlFor="rf-min">
+          <Field label="Min total (EGP)" htmlFor="rf-min">
             <Input id="rf-min" type="number" min={0} step="1" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} />
           </Field>
-          <Field label="Max total ($)" htmlFor="rf-max">
+          <Field label="Max total (EGP)" htmlFor="rf-max">
             <Input id="rf-max" type="number" min={0} step="1" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} />
           </Field>
         </div>

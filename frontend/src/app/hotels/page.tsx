@@ -36,7 +36,7 @@ export default async function HotelsPage() {
         <section className="grid gap-4 sm:grid-cols-3">
           {[
             { title: 'Several rooms, one booking', text: 'Choose rooms for the whole family or group and pay once. Every room is held for you while you pay.' },
-            { title: 'Price per night, up front', text: 'You see the price of each room per night and for the whole stay, in USD, before you book.' },
+            { title: 'Price per night, up front', text: 'You see the price of each room per night and for the whole stay, in EGP, before you book.' },
             { title: 'Clear cancellation', text: 'Each hotel’s refund rules are on its page, and you see the exact refund before you cancel.' },
           ].map((c) => (
             <div key={c.title} className="rounded-xl border border-ink-100 bg-white p-5 shadow-sm">

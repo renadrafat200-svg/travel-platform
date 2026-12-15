@@ -164,7 +164,7 @@ export function HomeSearch({ airports, cities }: { airports: AirportOption[]; ci
                 <StubLine label="Departs" value={departureDate ? formatDate(departureDate) : 'Any day'} />
                 <StubLine label="Returns" value={returnDate ? formatDate(returnDate) : 'One way'} />
                 <StubLine label="Passengers" value={`${adults || 1} adult${adults === '1' ? '' : 's'}`} />
-                <StubLine label="Paid in" value="USD" />
+                <StubLine label="Paid in" value="EGP" />
               </dl>
             </div>
           ) : (

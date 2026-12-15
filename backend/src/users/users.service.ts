@@ -236,7 +236,7 @@ export class UsersService {
       nationality: user.nationality,
       dateOfBirth: user.dateOfBirth,
       preferences: {
-        currency: user.preferences?.currency ?? 'USD',
+        currency: user.preferences?.currency ?? 'EGP',
         emailNotifications: user.preferences?.emailNotifications ?? true,
       },
       emailVerified: user.emailVerified ?? false,

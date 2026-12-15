@@ -155,7 +155,7 @@ export class FlightChange {
     @Prop({ required: true })
     toDeparture: Date;
 
-    /** Fare difference in USD: > 0 paid by the user, < 0 refunded to the user, 0/none = same fare */
+    /** Fare difference in EGP: > 0 paid by the user, < 0 refunded to the user, 0/none = same fare */
     @Prop()
     fareDifference?: number;
 

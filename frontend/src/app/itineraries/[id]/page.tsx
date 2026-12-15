@@ -31,7 +31,7 @@ type Props = { params: Promise<{ id: string }> };
 
 const getItinerary = cache(async (id: string): Promise<PublicItinerary> => {
   try {
-    // auth: false = no cookies, so the page can be cached and shared by everyone (totals in USD)
+    // auth: false = no cookies, so the page can be cached and shared by everyone (totals in EGP)
     return await apiServer<PublicItinerary>(`/itineraries/public/${id}`, {
       auth: false,
       next: { revalidate: ITINERARY_REVALIDATE_SECONDS, tags: [`itinerary-${id}`] },

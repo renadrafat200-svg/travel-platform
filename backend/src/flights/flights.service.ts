@@ -565,7 +565,7 @@ export class FlightsService implements OnModuleInit {
 
   /**
    * One-time upgrade of flights saved before the workbook fixes: one price per cabin, child pays
-   * the full fare, free baggage per cabin, USD only. Runs at startup; does nothing once converted.
+   * the full fare, free baggage per cabin, platform currency only. Runs at startup; does nothing once converted.
    */
   async onModuleInit() {
     const old = await this.flightModel.collection

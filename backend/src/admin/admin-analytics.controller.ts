@@ -23,7 +23,7 @@ export class AdminAnalyticsController {
   @ApiOperation({
     summary: 'Admin analytics dashboard (optional bonus)',
     description:
-      'Users, bookings by status and per day, revenue and refunds (Stripe payments, USD), top destinations / hotels / airlines, and content and moderation counts, for ?from=&to= (default: the last 30 days).',
+      'Users, bookings by status and per day, revenue and refunds (Stripe payments, EGP), top destinations / hotels / airlines, and content and moderation counts, for ?from=&to= (default: the last 30 days).',
   })
   @ApiOkResponse({ description: '{ period, users, bookings, revenue, top, content }' })
   @ApiBadRequestResponse({ description: 'Invalid dates or period longer than a year' })

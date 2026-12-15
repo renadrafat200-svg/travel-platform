@@ -353,13 +353,13 @@ export class ItinerariesService {
 
   /** ACC-09: a user's preferred currency for budget totals, USD by default */
   async preferredCurrency(userId: string | undefined): Promise<string> {
-    if (!userId || !Types.ObjectId.isValid(userId)) return 'USD';
+    if (!userId || !Types.ObjectId.isValid(userId)) return 'EGP';
     const user = await this.userModel
       .findById(userId)
       .select('preferences')
       .lean()
       .exec();
-    return user?.preferences?.currency?.toUpperCase() || 'USD';
+    return user?.preferences?.currency?.toUpperCase() || 'EGP';
   }
 
   /** Each day's total in one currency, or totals: null if the rates are missing */
