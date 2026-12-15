@@ -78,10 +78,10 @@ export function HotelResultFilters() {
       <form onSubmit={apply} className="space-y-4 border-t border-ink-100 pt-4">
         <p className="text-sm font-semibold text-ink-900">Filters</p>
         <div className="grid grid-cols-2 gap-2">
-          <Field label="Min $ / night" htmlFor="hrf-min">
+          <Field label="Min EGP / night" htmlFor="hrf-min">
             <Input id="hrf-min" type="number" min={0} step="1" inputMode="numeric" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} />
           </Field>
-          <Field label="Max $ / night" htmlFor="hrf-max">
+          <Field label="Max EGP / night" htmlFor="hrf-max">
             <Input id="hrf-max" type="number" min={0} step="1" inputMode="numeric" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} />
           </Field>
         </div>

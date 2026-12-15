@@ -46,7 +46,7 @@ export class CreateCabinDto {
   @ApiProperty({
     example: 300,
     description:
-      'Cabin fare in USD (> 0). Adults and children pay this; infants pay 10%.',
+      'Cabin fare in EGP (> 0). Adults and children pay this; infants pay 10%.',
   })
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0.01, { message: 'price must be greater than 0' })
@@ -90,7 +90,7 @@ export class UpdateCabinDto {
 
   @ApiPropertyOptional({
     example: 320,
-    description: 'New fare in USD; existing bookings keep their price',
+    description: 'New fare in EGP; existing bookings keep their price',
   })
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 2 })

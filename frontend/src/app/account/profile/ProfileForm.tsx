@@ -87,7 +87,7 @@ export function ProfileForm({ profile, currencies }: { profile: Profile; currenc
       <div className="border-t border-slate-100 pt-5">
         <h2 className="font-semibold text-slate-900">Preferences</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <Field label="Currency" htmlFor="currency" hint="Used to show itinerary budgets. Bookings are always paid in USD.">
+          <Field label="Currency" htmlFor="currency" hint="Used to show itinerary budgets. Bookings are always paid in EGP.">
             <Select id="currency" value={form.currency} onChange={set('currency')} options={currencies.map((c) => ({ value: c, label: c }))} />
           </Field>
           <div className="sm:pt-7">

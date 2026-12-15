@@ -108,7 +108,7 @@ export function NewAirlineForm({ countries }: { countries: Country[] }) {
           <ImageUpload label="Logo (optional)" onChange={(files) => setLogo(files[0] ?? null)} />
         </div>
         <p className="mt-4 text-sm text-ink-500">
-          The airline starts with the default rules: extra bags $50 (up to 3 per passenger), and refunds of 100% from 7 days before departure, 50% from 2 days, then none.
+          The airline starts with the default rules: extra bags 50 EGP (up to 3 per passenger), and refunds of 100% from 7 days before departure, 50% from 2 days, then none.
           Its moderator can change them under Policies.
         </p>
       </Card>

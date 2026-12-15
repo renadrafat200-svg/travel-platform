@@ -32,7 +32,7 @@ const upper = ({ value }: { value: unknown }) =>
 export class BaggagePolicyDto {
   @ApiProperty({
     example: 50,
-    description: 'Price of one extra bag in USD (> 0)',
+    description: 'Price of one extra bag in EGP (> 0)',
   })
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0.01, { message: 'extraBagPrice must be greater than 0' })
@@ -153,7 +153,7 @@ export class CreateAirlineDto {
 
   @ApiPropertyOptional({
     type: BaggagePolicyDto,
-    description: 'Defaults to 50 USD per extra bag, max 3 per passenger',
+    description: 'Defaults to 50 EGP per extra bag, max 3 per passenger',
   })
   @IsOptional()
   @ValidateNested()

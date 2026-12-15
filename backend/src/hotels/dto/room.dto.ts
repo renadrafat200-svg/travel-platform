@@ -62,7 +62,7 @@ export class CreateRoomDto {
 
   @ApiProperty({
     example: 120,
-    description: 'Price per night in USD, more than 0',
+    description: 'Price per night in EGP, more than 0',
   })
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0.01, { message: 'pricePerNight must be more than 0' })

@@ -32,7 +32,7 @@ export class PaymentsController {
   @ApiOperation({
     summary: 'Start paying for a Pending Payment booking (PAY-01)',
     description:
-      'Creates a Stripe PaymentIntent (USD) and returns its clientSecret for Stripe Elements. ' +
+      'Creates a Stripe PaymentIntent (EGP) and returns its clientSecret for Stripe Elements. ' +
       'The policies must be accepted first (PAY-02). The booking is confirmed only by the Stripe webhook. ' +
       'For Swagger testing with a test key, set testPaymentMethod to pm_card_visa (succeeds) or pm_card_chargeDeclined (fails).',
   })

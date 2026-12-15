@@ -43,7 +43,7 @@ export class HotelBookingsController {
       'Reserve one or more rooms of a hotel for the same dates; all rooms are held for 10 minutes as one Pending Payment reservation (HTL-16, HTL-18)',
   })
   @ApiCreatedResponse({
-    description: 'Pending reservation with holdExpiresAt and the total in USD',
+    description: 'Pending reservation with holdExpiresAt and the total in EGP',
   })
   @ApiBadRequestResponse({
     description:

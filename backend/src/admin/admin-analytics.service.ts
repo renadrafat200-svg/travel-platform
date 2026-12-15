@@ -1,3 +1,4 @@
+import { PLATFORM_CURRENCY } from '../config/platform.constants';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
@@ -12,7 +13,7 @@ type Row = Record<string, unknown>;
 
 /**
  * Optional bonus: administrator analytics. One dashboard answer with users, bookings,
- * revenue and refunds (from Stripe payments, in USD), top destinations, hotels and airlines,
+ * revenue and refunds (from Stripe payments, in EGP), top destinations, hotels and airlines,
  * bookings per day, and content/moderation counts. Reads the shared collections directly
  * (read-only), so it needs no changes in the other modules.
  */
@@ -84,7 +85,7 @@ export class AdminAnalyticsService {
 
     return {
       period: { from: from.toISOString().slice(0, 10), to: new Date(to.getTime() - DAY_MS).toISOString().slice(0, 10) },
-      currency: 'USD',
+      currency: PLATFORM_CURRENCY,
       users: {
         total: usersTotal,
         newInPeriod: newUsers,

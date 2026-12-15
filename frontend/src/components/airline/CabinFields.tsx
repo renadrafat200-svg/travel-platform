@@ -99,7 +99,7 @@ export function CabinFields({
           onChange={set('totalSeats')}
         />
       </Field>
-      <Field label="Fare (USD)" htmlFor={`${idPrefix}-price`} required hint="Adults and children; infants pay 10%">
+      <Field label="Fare (EGP)" htmlFor={`${idPrefix}-price`} required hint="Adults and children; infants pay 10%">
         <Input id={`${idPrefix}-price`} type="number" min={0.01} step={0.01} required value={value.price} onChange={set('price')} />
       </Field>
       <Field label="Free bags per passenger" htmlFor={`${idPrefix}-bags`}>

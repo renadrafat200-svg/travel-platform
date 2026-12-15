@@ -1,5 +1,5 @@
 /** All booking prices are USD (PAY-04). Itinerary budgets pass their own currency. */
-export function formatMoney(amount: number, currency = 'USD'): string {
+export function formatMoney(amount: number, currency = 'EGP'): string {
   try {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount);
   } catch {

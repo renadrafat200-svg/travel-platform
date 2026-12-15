@@ -6,7 +6,7 @@ export type AirlineDocument = HydratedDocument<Airline>;
 /**
  * FLT-08: the airline's extra-baggage rules.
  * The FREE allowance (bag count and max kg per bag) is set per cabin on each flight (FLT-04);
- * each extra bag has the same max weight as that cabin's free bags. Prices are in USD (PAY-04).
+ * each extra bag has the same max weight as that cabin's free bags. Prices are in EGP (PAY-04).
  */
 @Schema({ _id: false })
 export class BaggagePolicy {

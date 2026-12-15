@@ -164,7 +164,7 @@ Each bonus has a backend endpoint and a frontend page:
 
 Dates: `checkIn` is the first night and `checkOut` is the day you leave, both hotel local dates
 (`2026-12-01` -> `2026-12-04` = 3 nights). Date ranges (bookable ranges, blocks) work the same way:
-`from` = first night, `to` = first night NOT included. All prices are USD (`config/platform.constants.ts`).
+`from` = first night, `to` = first night NOT included. All prices are EGP (`config/platform.constants.ts`).
 Rules (10-minute hold, default tiers) are in `hotels/hotel.constants.ts`.
 
 **Moderator setup for a bookable room:** `POST /api/hotels/:id/rooms`, then
@@ -175,7 +175,7 @@ never shows up in search.
 
 | Who | Call | What it does |
 | --- | --- | --- |
-| Payments (Member 6) | `hotelBookings.getForPayment(user, id)` | `{ bookingType: 'hotel', bookingId, user, amount, currency: 'USD', holdExpiresAt }` |
+| Payments (Member 6) | `hotelBookings.getForPayment(user, id)` | `{ bookingType: 'hotel', bookingId, user, amount, currency: 'EGP', holdExpiresAt }` |
 | Payments (Member 6) | `hotelBookings.confirm(id, paymentIntentId)` | Webhook only. Pending -> Confirmed. 409 if the 10-minute hold expired (then refund). Safe to retry. |
 | Payments (Member 6) | `hotelBookings.markRefunded(id, refundId, failed?)` | After the Stripe refund: `refundStatus` pending -> refunded (or failed) |
 | Payments (Member 6) | `GET /api/hotel-bookings/:id/refund-preview` | Refund on the full total from the hotel's tiers (HTL-21) |
@@ -192,6 +192,28 @@ an unexpired hold or a block) is one `RoomNight` document with a unique index on
 A reservation is saved together with all its nights in one MongoDB transaction, so if any room is
 taken on any night the whole request is rolled back and nothing is held. Prove it on Atlas with
 `node scripts/check-room-race.js` (20 parallel requests, exactly 1 succeeds).
+
+## Final evaluation data (seed, reset, prep)
+
+The evaluation Seed List is created by one script that takes the evaluation date **D** (dates are relative to it).
+It uses the app's own services, so every confirmed booking is a **real Stripe test payment** (test card `pm_card_visa`),
+and all prices are in **EGP**. It **wipes the app data** in the database from `MONGODB_URI` (reference data and cached
+FX rates are kept) and recreates every row.
+
+```bash
+cd backend
+npm run build
+npm run eval:seed  -- --date 2026-12-16   # before the evaluation: creates every Seed List row
+npm run eval:prep                          # right before the slot: HOLD-F5 (10 min), U4 lock (15 min), S1 idle session
+npm run eval:reset -- --date 2026-12-16   # after the evaluation: restores everything (same full re-seed)
+```
+
+- Needs `backend/.env` with the team's Atlas `MONGODB_URI`, a Stripe **test** key, `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+  (account A1) and `FXRATES_API_KEY` (cached rates, FX1). Emails are switched off while seeding.
+- For S1, log in as U2 in a browser first, then run `eval:prep`: that session becomes 31 minutes idle.
+- The test accounts (email + password), every seed id and the values to tell the evaluator are written to
+  `backend/eval-output/EVALUATION_DATA.md` (not committed).
+- The official reference datasets are `backend/data/*.csv` (the official Airports file adds LXR, city "Luxor").
 
 ## Git workflow
 

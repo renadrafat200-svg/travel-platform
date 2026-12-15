@@ -41,7 +41,7 @@ export class Room {
   @Prop({ required: true, min: 1 })
   maxOccupancy: number;
 
-  /** USD, more than 0. Bookings copy it, so a change never affects existing reservations (HTL-05). */
+  /** EGP, more than 0. Bookings copy it, so a change never affects existing reservations (HTL-05). */
   @Prop({ required: true, min: 0.01 })
   pricePerNight: number;
 
