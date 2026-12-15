@@ -17,7 +17,7 @@ import {
   type FlightBooking,
   type PassengerInput,
   type PassengerType,
-  formatUtc,
+  formatDeparture,
 } from '@/lib/flight-bookings';
 import { CABIN_LABELS } from '@/lib/flights';
 import { formatDate, formatMoney } from '@/lib/format';
@@ -298,7 +298,7 @@ export function PassengerStep({ initial, baggage, outboundDate }: { initial: Fli
                   {f.flightNumber} · {routeLabel(f.route)}
                 </p>
                 <p className="text-ink-500">
-                  {formatUtc(f.departureUtc)} · {CABIN_LABELS[f.cabinClass]}
+                  {formatDeparture(f)} · {CABIN_LABELS[f.cabinClass]}
                 </p>
               </li>
             ))}

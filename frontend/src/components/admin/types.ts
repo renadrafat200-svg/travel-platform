@@ -58,7 +58,7 @@ export interface AdminFlightBooking {
   status: string;
   user: string;
   totalAmount: number;
-  flights: { flightNumber: string; route: string; departureUtc: string; cabinClass: string; seats: number }[];
+  flights: { flightNumber: string; route: string; departureUtc: string; departureLocal?: string; cabinClass: string; seats: number }[];
   passengerCounts?: { adults: number; children: number; infants: number };
   createdAt: string;
 }

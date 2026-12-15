@@ -46,6 +46,8 @@ import {
 } from './schemas/flight-booking.schema';
 import { SeatAssignment } from './schemas/seat-assignment.schema';
 import { SeatInventoryService } from './seat-inventory.service';
+import { ReferenceDataService } from '../reference-data/reference-data.service';
+import { utcToLocal } from '../flights/time-zone.util';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -102,10 +104,34 @@ export class FlightBookingsService {
         private readonly airlines: AirlinesService,
         private readonly notifications: NotificationsService,
         private readonly users: UsersService,
+        private readonly reference: ReferenceDataService,
     ) { }
+
+    /** Airport IATA -> IANA time zone, so booking views can show local departure times (GEN-06) */
+    private zones = new Map<string, string>();
+
+    private async loadZones() {
+        try {
+            const airports = await this.reference.listAirports({} as never);
+            this.zones = new Map(airports.map((a) => [a.iataCode, a.timeZone]));
+        } catch {
+            /* the next view falls back to UTC only */
+        }
+    }
+
+    /** Local departure time at the origin airport: "2026-12-21T08:30" (GEN-06) */
+    private departureLocal(origin: string, at: Date) {
+        const tz = this.zones.get(origin);
+        if (!tz) {
+            if (!this.zones.size) void this.loadZones();
+            return { departureLocal: undefined, departureTimeZone: undefined };
+        }
+        return { departureLocal: utcToLocal(at, tz), departureTimeZone: tz };
+    }
 
     /** Nest calls this at startup. When an airline cancels a flight (FLT-06), its bookings are cancelled here too */
     onModuleInit() {
+        void this.loadZones();
         this.flights.onFlightCancelled((flightId, reason) => this.cancelAllForFlight(flightId, reason));
     }
 
@@ -1047,6 +1073,7 @@ export class FlightBookingsService {
             flightNumber: flight.flightNumber,
             route: `${flight.origin}-${flight.destination}`,
             departureUtc: flight.departureTime.toISOString(),
+            ...this.departureLocal(flight.origin, flight.departureTime),
             status: flight.status,
         };
     }
@@ -1145,6 +1172,7 @@ export class FlightBookingsService {
                 flightNumber: l.flightNumber,
                 route: `${l.origin}-${l.destination}`,
                 departureUtc: l.departureTime.toISOString(),
+                ...this.departureLocal(l.origin, l.departureTime),
                 cabinClass: l.cabinClass,
                 seats: l.seats,
                 fareAmount: l.fareAmount,

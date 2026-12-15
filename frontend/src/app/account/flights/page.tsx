@@ -17,7 +17,7 @@ import {
   routeLabel,
   type BookingGroup,
   type FlightBooking,
-  formatUtc,
+  formatDeparture,
 } from '@/lib/flight-bookings';
 import { CABIN_LABELS } from '@/lib/flights';
 
@@ -86,7 +86,7 @@ export default async function MyFlightsPage({ searchParams }: { searchParams: Pr
                     <p className="text-xs font-medium tracking-wide text-ink-500 uppercase">{b.reference}</p>
                     <p className="mt-1 text-lg font-semibold text-ink-900">{b.flights.map((f) => routeLabel(f.route)).join('  ·  ')}</p>
                     <p className="mt-1 text-sm text-ink-600">
-                      {b.flights.map((f) => `${f.flightNumber} ${formatUtc(f.departureUtc)}`).join(' · ')}
+                      {b.flights.map((f) => `${f.flightNumber} ${formatDeparture(f)}`).join(' · ')}
                     </p>
                     <p className="mt-1 text-sm text-ink-500">
                       {describeCounts(b.passengerCounts)} · {CABIN_LABELS[b.flights[0]?.cabinClass ?? 'economy']}

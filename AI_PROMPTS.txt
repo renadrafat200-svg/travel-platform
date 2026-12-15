@@ -712,3 +712,19 @@ Seed List row with a verification script and the main pages in the
 browser. I reviewed and merged the pull request and ran the seed on our
 Atlas database.
 ================================================
+Date: 2026-12-15
+Student: Renad Raafat (Team leader)
+Tool: Claude
+Related Requirement: GEN-06 (flight times in each airport's local time zone)
+
+Prompt:
+What was required, UTC or local?
+
+How the output was used:
+Claude checked the requirements: GEN-06 asks for each airport's local time.
+The booking lists (my flights, booking details, checkout, the passenger
+step, the airline's bookings per flight and the admin bookings list) showed
+UTC, so the booking views now also return the departure in the origin
+airport's local time and those pages show it ("21 Dec 2026, 08:30 (CAI
+local time)"). I reviewed and merged the pull request.
+================================================
