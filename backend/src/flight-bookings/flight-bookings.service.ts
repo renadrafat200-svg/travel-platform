@@ -762,6 +762,9 @@ export class FlightBookingsService {
             )
             .exec();
         if (!confirmed) {
+            // Two deliveries of the same webhook at the same moment: the other one just confirmed it
+            const now = await this.bookingModel.findById(id).exec();
+            if (now && now.paymentReference === paymentReference) return this.toView(now);
             throw new ConflictException(
                 'The seat hold expired, the booking was cancelled, or passenger details are missing',
             );

@@ -575,10 +575,14 @@ export class HotelBookingsService {
         { returnDocument: 'after' },
       )
       .exec();
-    if (!confirmed)
+    if (!confirmed) {
+      // Two deliveries of the same webhook at the same moment: the other one just confirmed it
+      const now = await this.bookingModel.findById(id).exec();
+      if (now && now.paymentReference === paymentIntentId) return this.toView(now);
       throw new ConflictException(
         'The room hold expired, so the reservation cannot be confirmed',
       );
+    }
     await this.notifications.notify(
       confirmed.user,
       NotificationType.BOOKING_CONFIRMED,
