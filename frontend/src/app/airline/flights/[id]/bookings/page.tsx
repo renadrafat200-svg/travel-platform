@@ -11,7 +11,7 @@ import { LinkTabs } from '@/components/ui/Tabs';
 import { apiServer } from '@/lib/api/server';
 import { ApiError, type Paginated } from '@/lib/api/types';
 import { requireSession } from '@/lib/auth/session';
-import { describeCounts, routeLabel, type FlightBookingRow, type FlightBookingStatus, formatUtc } from '@/lib/flight-bookings';
+import { describeCounts, routeLabel, type FlightBookingRow, type FlightBookingStatus, formatDeparture } from '@/lib/flight-bookings';
 import { CABIN_LABELS } from '@/lib/flights';
 import { formatDateTime } from '@/lib/format';
 
@@ -26,6 +26,7 @@ type Data = Paginated<FlightBookingRow> & {
     flightNumber: string;
     route?: string;
     departureUtc?: string;
+    departureLocal?: string;
     status: string;
   };
 };
@@ -65,7 +66,7 @@ export default async function FlightBookingsPage({
         title={`Bookings on ${data.flight.flightNumber}`}
         description={[
           data.flight.route ? routeLabel(data.flight.route) : null,
-          data.flight.departureUtc ? formatUtc(data.flight.departureUtc) : null,
+          data.flight.departureUtc ? formatDeparture({ ...data.flight, departureUtc: data.flight.departureUtc }) : null,
           `${data.total} booking${data.total === 1 ? '' : 's'}`,
         ]
           .filter(Boolean)

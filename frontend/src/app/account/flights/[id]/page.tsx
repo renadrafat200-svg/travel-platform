@@ -21,7 +21,7 @@ import {
   holdActive,
   routeLabel,
   type FlightBooking,
-  formatUtc,
+  formatDeparture,
 } from '@/lib/flight-bookings';
 import { CABIN_LABELS, type FlightDetails } from '@/lib/flights';
 import { formatDate, formatDateTime } from '@/lib/format';
@@ -163,7 +163,7 @@ export default async function FlightBookingPage({ params }: Props) {
                   )}
                 </>
               ) : (
-                <p className="text-sm text-ink-600">Departs {formatUtc(f.departureUtc)}</p>
+                <p className="text-sm text-ink-600">Departs {formatDeparture(f)}</p>
               )}
               <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-ink-100 pt-3 text-sm">
                 <div>
